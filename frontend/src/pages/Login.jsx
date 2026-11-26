@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CalendarCheck,
   ClipboardList,
+  Download,
   Eye,
   EyeOff,
   HeartHandshake,
@@ -14,6 +15,7 @@ import {
   PawPrint,
   Phone,
   ShieldCheck,
+  Smartphone,
   Stethoscope,
   UserPlus,
 } from 'lucide-react';
@@ -94,6 +96,7 @@ export default function Login() {
   const [error, setError] = useState('');
 
   const isRegister = mode === 'register';
+  const isMobileApp = Boolean(import.meta.env.VITE_API_URL);
 
   const switchMode = (nextMode) => {
     setMode(nextMode);
@@ -445,6 +448,33 @@ export default function Login() {
                 </p>
               </div>
             </>
+          )}
+
+          {!isMobileApp && (
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+              <div className="flex items-start gap-3">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy-900 text-white">
+                  <Smartphone size={18} />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-navy-900">Lleva SICA en tu celular</p>
+                  <p className="mt-0.5 text-[11px] leading-5 text-slate-500">
+                    Descarga la app para Android y crea tu cuenta desde el teléfono.
+                  </p>
+                  <a
+                    href="/SICA-android.apk"
+                    download="SICA-android.apk"
+                    className="mt-3 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-teal-700"
+                  >
+                    <Download size={14} /> Descargar APK · 8 MB
+                  </a>
+                  <p className="mt-2 text-[10px] leading-4 text-slate-400">
+                    Android 7.0 o superior. Al instalarla, permite «instalar apps de origen
+                    desconocido».
+                  </p>
+                </div>
+              </div>
+            </div>
           )}
 
           <p className="mt-10 text-[11px] text-slate-400">

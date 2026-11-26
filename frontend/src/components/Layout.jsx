@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Package,
   PawPrint,
+  Smartphone,
   Stethoscope,
   UserRound,
   Users,
@@ -120,6 +121,7 @@ export default function Layout() {
   const [unread, setUnread] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
+  const isMobileApp = Boolean(import.meta.env.VITE_API_URL);
 
   const navGroups = navGroupsByRole[user?.role] || fallbackGroups;
   const allItems = navGroups.flatMap((group) => group.items);
@@ -254,6 +256,16 @@ export default function Layout() {
         </div>
 
         <div className="border-t border-white/10 p-3">
+          {!isMobileApp && (
+            <a
+              href="/SICA-android.apk"
+              download="SICA-android.apk"
+              className="mb-2 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-navy-200 transition hover:bg-white/5 hover:text-white"
+            >
+              <Smartphone size={16} className="text-teal-300" />
+              Descargar app Android
+            </a>
+          )}
           <div className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-3">
             <Avatar name={user?.name} tone="teal" size="md" />
             <div className="min-w-0 flex-1">
