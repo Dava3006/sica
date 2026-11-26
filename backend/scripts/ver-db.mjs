@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const prismaDir = path.resolve(__dirname, '..', 'prisma');
 
-const arg = process.argv[2] || 'demo-tunnel.db';
+const arg = process.argv.slice(2).find((item) => !item.startsWith('--')) || 'demo-tunnel.db';
 const noOpen = process.argv.includes('--no-open');
 const dbPath = path.isAbsolute(arg) ? arg : path.join(prismaDir, arg);
 
