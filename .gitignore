@@ -8,6 +8,7 @@ build/
 .env
 .env.local
 backend/prisma/*.db
+backend/prisma/vista-*.html
 *.db-journal
 backend/prisma/migrations/
 backend/prisma/schema.deploy.prisma
