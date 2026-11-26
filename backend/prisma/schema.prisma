@@ -1,0 +1,205 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String          @id @default(cuid())
+  name            String
+  email           String          @unique
+  passwordHash    String
+  role            String          @default("TUTOR") // ADMIN | VETERINARIO | RECEPCION | TUTOR
+  phone           String?
+  active          Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  appointments     Appointment[]     @relation("VeterinarianAppointments")
+  clinicalRecords  ClinicalRecord[]  @relation("VeterinarianRecords")
+  vaccinations     Vaccination[]     @relation("VeterinarianVaccinations")
+  stockMovements   StockMovement[]
+  owner            Owner?
+  adoptionRequests AdoptionRequest[] @relation("AdoptionApplicant")
+  tutorChats       Conversation[]    @relation("TutorConversations")
+  vetChats         Conversation[]    @relation("VetConversations")
+  sentMessages     Message[]
+}
+
+model Owner {
+  id         String   @id @default(cuid())
+  fullName   String
+  documentId String?
+  phone      String
+  email      String?
+  address    String?
+  notes      String?
+  userId     String?  @unique
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  pets       Pet[]
+}
+
+model Pet {
+  id              String          @id @default(cuid())
+  name            String
+  species         String // Perro | Gato | Ave | Pez | Otro
+  breed           String?
+  sex             String          @default("MACHO") // MACHO | HEMBRA
+  birthDate       DateTime?
+  weightKg        Float?
+  color           String?
+  microchip       String?
+  photoUrl        String?
+  status          String          @default("ACTIVO") // ACTIVO | EN_ADOPCION | ADOPTADO | FALLECIDO
+  notes           String?
+  ownerId         String?
+  owner           Owner?          @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  appointments    Appointment[]
+  clinicalRecords ClinicalRecord[]
+  vaccinations    Vaccination[]
+  adoption        Adoption?
+  conversations   Conversation[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model Appointment {
+  id             String   @id @default(cuid())
+  petId          String
+  pet            Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  veterinarianId String?
+  veterinarian   User?    @relation("VeterinarianAppointments", fields: [veterinarianId], references: [id], onDelete: SetNull)
+  dateTime       DateTime
+  type           String   @default("CONSULTA") // CONSULTA | VACUNACION | CIRUGIA | ESTETICA | OTRO
+  reason         String
+  status         String   @default("PENDIENTE") // PENDIENTE | CONFIRMADA | ATENDIDA | CANCELADA
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ClinicalRecord {
+  id             String   @id @default(cuid())
+  petId          String
+  pet            Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  veterinarianId String?
+  veterinarian   User?    @relation("VeterinarianRecords", fields: [veterinarianId], references: [id], onDelete: SetNull)
+  dateTime       DateTime @default(now())
+  reason         String
+  diagnosis      String
+  treatment      String?
+  prescription   String?
+  weightKg       Float?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Vaccination {
+  id             String   @id @default(cuid())
+  petId          String
+  pet            Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  veterinarianId String?
+  veterinarian   User?    @relation("VeterinarianVaccinations", fields: [veterinarianId], references: [id], onDelete: SetNull)
+  vaccine        String
+  appliedAt      DateTime @default(now())
+  nextDoseAt     DateTime?
+  lot            String?
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model Adoption {
+  id          String            @id @default(cuid())
+  petId       String            @unique
+  pet         Pet               @relation(fields: [petId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  status      String            @default("DISPONIBLE") // DISPONIBLE | EN_PROCESO | ADOPTADO
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  requests    AdoptionRequest[]
+}
+
+model Conversation {
+  id            String    @id @default(cuid())
+  tutorId       String
+  tutor         User      @relation("TutorConversations", fields: [tutorId], references: [id], onDelete: Cascade)
+  vetId         String
+  vet           User      @relation("VetConversations", fields: [vetId], references: [id], onDelete: Cascade)
+  petId         String?
+  pet           Pet?      @relation(fields: [petId], references: [id], onDelete: SetNull)
+  emergency     Boolean   @default(false)
+  subject       String?
+  lastMessageAt DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  messages      Message[]
+
+  @@unique([tutorId, vetId, emergency])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  kind           String       @default("TEXTO") // TEXTO | AUDIO | LLAMADA | SISTEMA
+  body           String?
+  audioUrl       String?
+  audioDuration  Float?
+  callStatus     String? // SOLICITADA | ACEPTADA | RECHAZADA | FINALIZADA | PERDIDA
+  callStartedAt  DateTime?
+  callDuration   Int?
+  emergency      Boolean      @default(false)
+  readAt         DateTime?
+  createdAt      DateTime     @default(now())
+}
+
+model AdoptionRequest {
+  id              String   @id @default(cuid())
+  adoptionId      String
+  adoption        Adoption @relation(fields: [adoptionId], references: [id], onDelete: Cascade)
+  applicantUserId String?
+  applicantUser   User?    @relation("AdoptionApplicant", fields: [applicantUserId], references: [id], onDelete: SetNull)
+  applicantName   String
+  phone           String
+  email           String?
+  message         String?
+  status          String   @default("PENDIENTE") // PENDIENTE | APROBADA | RECHAZADA
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model InventoryItem {
+  id         String          @id @default(cuid())
+  name       String
+  category   String          @default("MEDICAMENTO") // MEDICAMENTO | INSUMO | ALIMENTO | OTRO
+  sku        String?         @unique
+  unit       String          @default("unidad")
+  stock      Float           @default(0)
+  minStock   Float           @default(0)
+  price      Float           @default(0)
+  expiryDate DateTime?
+  supplier   String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  movements  StockMovement[]
+}
+
+model StockMovement {
+  id        String        @id @default(cuid())
+  itemId    String
+  item      InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  type      String // ENTRADA | SALIDA | AJUSTE
+  quantity  Float
+  reason    String?
+  userId    String?
+  user      User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime      @default(now())
+}

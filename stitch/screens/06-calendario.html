@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Calendario</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Principal</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="02-dashboard-admin.html"><span class="material-symbols-rounded">dashboard</span> Dashboard</a>
+      </div>
+      <p class="nav-label mt-5">Gestión</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mascotas</a>
+        <a class="nav-item" href="13-tutores.html"><span class="material-symbols-rounded">person</span> Tutores</a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Citas</a>
+        <a class="nav-item active" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span></a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial clínico</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+      <p class="nav-label mt-5">Operaciones</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="11-inventario.html"><span class="material-symbols-rounded">inventory_2</span> Inventario</a>
+      </div>
+      <p class="nav-label mt-5">Administración</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="12-usuarios.html"><span class="material-symbols-rounded">group</span> Usuarios y roles</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-teal">AT</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">Ana Torres</p><p class="text-[10.5px] text-navy-300">Administradora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Calendario</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">Ana Torres</p><p class="text-[9.5px] font-medium text-slate-400">Administradora</p></div>
+          <div class="avatar avatar-sm avatar-navy">AT</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Agenda</p>
+          <h1 class="page-title">Calendario</h1>
+          <p class="page-sub">Vista mensual de citas de la clínica</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center rounded-xl border border-slate-200 bg-white p-1">
+            <button class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Mes anterior"><span class="material-symbols-rounded" style="font-size:19px">chevron_left</span></button>
+            <span class="px-3 text-[12px] font-bold text-navy-950">Noviembre 2026</span>
+            <button class="grid h-8 w-8 place-items-center rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Mes siguiente"><span class="material-symbols-rounded" style="font-size:19px">chevron_right</span></button>
+          </div>
+          <button class="btn btn-outline">Hoy</button>
+          <a href="05-citas.html" class="btn btn-primary"><span class="material-symbols-rounded">add</span> Nueva cita</a>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <!-- Calendario -->
+        <section class="card overflow-hidden xl:col-span-8 fade-up">
+          <div class="flex flex-col gap-3 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2">
+              <span class="badge badge-teal"><span class="dot"></span>12 citas en el mes</span>
+              <span class="badge badge-emerald">4 confirmadas</span>
+              <span class="badge badge-amber">5 pendientes</span>
+            </div>
+            <div class="flex items-center gap-3 text-[9.5px] font-semibold text-slate-500">
+              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-teal-400"></span> Consulta</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-navy-400"></span> Vacuna</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-flame-400"></span> Estética</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-sm bg-rose-400"></span> Cirugía</span>
+            </div>
+          </div>
+
+          <div class="p-3 sm:p-4">
+            <div class="grid grid-cols-7 gap-1 border-b border-slate-100 pb-2">
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Lun</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Mar</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Mié</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Jue</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Vie</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Sáb</div>
+              <div class="px-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">Dom</div>
+            </div>
+
+            <div class="mt-1 grid grid-cols-7 gap-1">
+              <!-- semana 1 -->
+              <div class="cal-cell muted"><div class="cal-day">26</div></div>
+              <div class="cal-cell muted"><div class="cal-day">27</div></div>
+              <div class="cal-cell muted"><div class="cal-day">28</div></div>
+              <div class="cal-cell muted"><div class="cal-day">29</div></div>
+              <div class="cal-cell muted"><div class="cal-day">30</div></div>
+              <div class="cal-cell muted"><div class="cal-day">31</div></div>
+              <div class="cal-cell"><div class="cal-day">1</div></div>
+
+              <!-- semana 2 -->
+              <div class="cal-cell"><div class="cal-day">2</div></div>
+              <div class="cal-cell"><div class="cal-day">3</div></div>
+              <div class="cal-cell"><div class="cal-day">4</div></div>
+              <div class="cal-cell"><div class="cal-day">5</div></div>
+              <div class="cal-cell"><div class="cal-day">6</div></div>
+              <div class="cal-cell"><div class="cal-day">7</div></div>
+              <div class="cal-cell"><div class="cal-day">8</div></div>
+
+              <!-- semana 3 -->
+              <div class="cal-cell"><div class="cal-day">9</div></div>
+              <div class="cal-cell"><div class="cal-day">10</div></div>
+              <div class="cal-cell"><div class="cal-day">11</div><span class="cal-event bg-navy-50 text-navy-700">Milo · triple</span></div>
+              <div class="cal-cell"><div class="cal-day">12</div></div>
+              <div class="cal-cell"><div class="cal-day">13</div></div>
+              <div class="cal-cell"><div class="cal-day">14</div></div>
+              <div class="cal-cell"><div class="cal-day">15</div></div>
+
+              <!-- semana 4 -->
+              <div class="cal-cell"><div class="cal-day">16</div><span class="cal-event bg-teal-50 text-teal-700">Toby · otitis</span></div>
+              <div class="cal-cell"><div class="cal-day">17</div></div>
+              <div class="cal-cell"><div class="cal-day">18</div></div>
+              <div class="cal-cell"><div class="cal-day">19</div></div>
+              <div class="cal-cell"><div class="cal-day">20</div><span class="cal-event bg-slate-100 text-slate-400 line-through">Canela</span></div>
+              <div class="cal-cell"><div class="cal-day">21</div></div>
+              <div class="cal-cell"><div class="cal-day">22</div></div>
+
+              <!-- semana 5 -->
+              <div class="cal-cell today">
+                <div class="cal-day">23</div>
+                <span class="cal-event bg-teal-100 text-teal-800">Luna · control</span>
+                <span class="cal-event bg-navy-100 text-navy-800">Rocky · vacuna</span>
+                <span class="cal-event bg-teal-100 text-teal-800">Milo · revisión</span>
+                <span class="cal-event bg-flame-100 text-flame-800">Toby · estética</span>
+              </div>
+              <div class="cal-cell"><div class="cal-day">24</div><span class="cal-event bg-teal-50 text-teal-700">Coco · control</span><span class="cal-event bg-teal-50 text-teal-700">Burbuja</span></div>
+              <div class="cal-cell"><div class="cal-day">25</div><span class="cal-event bg-navy-50 text-navy-700">Canela · vacuna</span></div>
+              <div class="cal-cell"><div class="cal-day">26</div></div>
+              <div class="cal-cell"><div class="cal-day">27</div></div>
+              <div class="cal-cell"><div class="cal-day">28</div><span class="cal-event bg-rose-50 text-rose-700">Luna · cirugía</span></div>
+              <div class="cal-cell"><div class="cal-day">29</div></div>
+
+              <!-- semana 6 -->
+              <div class="cal-cell"><div class="cal-day">30</div><span class="cal-event bg-purple-50 text-purple-700">Kira · pre-adopción</span></div>
+              <div class="cal-cell muted"><div class="cal-day">1</div></div>
+              <div class="cal-cell muted"><div class="cal-day">2</div></div>
+              <div class="cal-cell muted"><div class="cal-day">3</div></div>
+              <div class="cal-cell muted"><div class="cal-day">4</div></div>
+              <div class="cal-cell muted"><div class="cal-day">5</div></div>
+              <div class="cal-cell muted"><div class="cal-day">6</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel del día -->
+        <div class="space-y-4 xl:col-span-4">
+          <section class="card fade-up delay-1 xl:sticky xl:top-24">
+            <div class="flex items-start justify-between border-b border-slate-100 px-5 py-4">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-teal-600">Hoy</p>
+                <h2 class="mt-0.5 text-[16px] font-extrabold text-navy-950">Lunes 23 de noviembre</h2>
+                <p class="text-[11px] text-slate-400">4 citas programadas</p>
+              </div>
+              <button class="btn btn-outline btn-icon"><span class="material-symbols-rounded">add</span></button>
+            </div>
+            <div class="space-y-2 p-3">
+              <div class="rounded-xl border border-slate-100 p-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 flex-none text-[11.5px] font-extrabold text-navy-950">09:00</span>
+                  <span class="pet-face soft-teal h-8 w-8 !rounded-lg !text-[16px]">🐶</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-[11.5px] font-semibold text-slate-800">Luna · Control anual</p>
+                    <p class="text-[9.5px] text-slate-400">Dr. Carlos Mendoza · 30 min</p>
+                  </div>
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-100 p-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 flex-none text-[11.5px] font-extrabold text-navy-950">10:30</span>
+                  <span class="pet-face soft-flame h-8 w-8 !rounded-lg !text-[16px]">🐕</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-[11.5px] font-semibold text-slate-800">Rocky · Vacuna antirrábica</p>
+                    <p class="text-[9.5px] text-slate-400">Dr. Carlos Mendoza · 20 min</p>
+                  </div>
+                  <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-100 p-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 flex-none text-[11.5px] font-extrabold text-navy-950">12:00</span>
+                  <span class="pet-face soft-rose h-8 w-8 !rounded-lg !text-[16px]">🐱</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-[11.5px] font-semibold text-slate-800">Milo · Revisión</p>
+                    <p class="text-[9.5px] text-slate-400">Dra. Paola Ríos · 30 min</p>
+                  </div>
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                </div>
+              </div>
+              <div class="rounded-xl border border-slate-100 p-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 flex-none text-[11.5px] font-extrabold text-navy-950">15:30</span>
+                  <span class="pet-face soft-navy h-8 w-8 !rounded-lg !text-[16px]">🐶</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-[11.5px] font-semibold text-slate-800">Toby · Baño y corte</p>
+                    <p class="text-[9.5px] text-slate-400">Dra. Paola Ríos · 45 min</p>
+                  </div>
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                </div>
+              </div>
+            </div>
+            <div class="border-t border-slate-100 px-5 py-3">
+              <div class="flex items-center justify-between text-[10.5px]">
+                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Confirmadas <strong class="text-navy-950">3</strong></span>
+                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="h-2 w-2 rounded-full bg-amber-500"></span>Pendientes <strong class="text-navy-950">1</strong></span>
+                <a href="05-citas.html" class="link">Ver agenda</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-2">
+            <h2 class="section-title">Resumen del mes</h2>
+            <div class="mt-3 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px]"><span class="text-slate-600">Consultas</span><span class="font-bold text-navy-950">7</span></div>
+              <div class="progress"><span style="width:58%"></span></div>
+              <div class="flex items-center justify-between text-[11px]"><span class="text-slate-600">Vacunaciones</span><span class="font-bold text-navy-950">3</span></div>
+              <div class="progress navy"><span style="width:25%"></span></div>
+              <div class="flex items-center justify-between text-[11px]"><span class="text-slate-600">Estética y cirugía</span><span class="font-bold text-navy-950">2</span></div>
+              <div class="progress warn"><span style="width:17%"></span></div>
+            </div>
+            <div class="mt-4 flex items-center gap-2 rounded-xl bg-navy-50 p-3">
+              <span class="material-symbols-rounded text-navy-600" style="font-size:18px">insights</span>
+              <p class="text-[10px] leading-4 text-navy-800">La demanda de consultas creció 18% frente a octubre. Refuerza el turno de los lunes.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

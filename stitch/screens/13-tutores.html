@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Tutores</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Principal</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="02-dashboard-admin.html"><span class="material-symbols-rounded">dashboard</span> Dashboard</a>
+      </div>
+      <p class="nav-label mt-5">Gestión</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mascotas</a>
+        <a class="nav-item active" href="13-tutores.html"><span class="material-symbols-rounded">person</span> Tutores <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span></a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Citas</a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial clínico</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+      <p class="nav-label mt-5">Operaciones</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="11-inventario.html"><span class="material-symbols-rounded">inventory_2</span> Inventario</a>
+      </div>
+      <p class="nav-label mt-5">Administración</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="12-usuarios.html"><span class="material-symbols-rounded">group</span> Usuarios y roles</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-teal">AT</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">Ana Torres</p><p class="text-[10.5px] text-navy-300">Administradora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Tutores</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">Ana Torres</p><p class="text-[9.5px] font-medium text-slate-400">Administradora</p></div>
+          <div class="avatar avatar-sm avatar-navy">AT</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Gestión</p>
+          <h1 class="page-title">Tutores</h1>
+          <p class="page-sub">6 tutores registrados · 7 mascotas con tutor · 1 cuenta vinculada</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-outline"><span class="material-symbols-rounded">download</span> Exportar</button>
+          <button class="btn btn-primary"><span class="material-symbols-rounded">person_add</span> Nuevo tutor</button>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Tutores</p><p class="stat-value mt-1.5 !text-[22px]">6</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-navy-50 text-navy-700"><span class="material-symbols-rounded" style="font-size:18px">person</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Con cuenta activa</p><p class="stat-value mt-1.5 !text-[22px]">1</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-teal-50 text-teal-600"><span class="material-symbols-rounded" style="font-size:18px">verified_user</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Mascotas vinculadas</p><p class="stat-value mt-1.5 !text-[22px]">7</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-flame-50 text-flame-600"><span class="material-symbols-rounded" style="font-size:18px">pets</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Adopciones</p><p class="stat-value mt-1.5 !text-[22px]">1</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-purple-50 text-purple-600"><span class="material-symbols-rounded" style="font-size:18px">volunteer_activism</span></div>
+        </div>
+      </div>
+
+      <div class="card mt-4 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
+        <div class="flex flex-wrap gap-1.5">
+          <button class="chip active">Todos <span class="rounded-full bg-white/20 px-1.5 text-[9px]">6</span></button>
+          <button class="chip">Con cuenta</button>
+          <button class="chip">Sin cuenta</button>
+          <button class="chip">Con adopciones</button>
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <div class="input-icon w-56">
+            <span class="material-symbols-rounded">search</span>
+            <input class="input !py-2" placeholder="Buscar por nombre, documento…" />
+          </div>
+          <select class="select w-auto !py-2"><option>Ordenar: recientes</option><option>Nombre A-Z</option><option>Más mascotas</option></select>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <!-- tabla -->
+        <section class="card overflow-hidden xl:col-span-8 fade-up">
+          <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+            <div><h2 class="section-title">Directorio de tutores</h2><p class="section-sub">Datos de contacto y mascotas vinculadas</p></div>
+            <span class="badge badge-teal">6 registros</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="table-sica min-w-[820px]">
+              <thead>
+                <tr><th>Tutor</th><th>Contacto</th><th>Dirección</th><th>Mascotas</th><th>Cuenta</th><th class="text-right">Acciones</th></tr>
+              </thead>
+              <tbody>
+                <tr class="bg-teal-50/30">
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-rose">MF</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">María Fernández</p><p class="text-[9.5px] text-slate-400">DNI 45872133</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 987 112 233</p>
+                    <p class="text-[9.5px] text-slate-400">maria.fernandez@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Av. Los Cedros 245, San Isidro</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-teal-100 text-[12px]" title="Luna">🐶</span>
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-rose-100 text-[12px]" title="Milo">🐱</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">2</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-emerald"><span class="dot"></span>Activa</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-navy">JS</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">Jorge Salazar</p><p class="text-[9.5px] text-slate-400">DNI 40219875</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 955 887 441</p>
+                    <p class="text-[9.5px] text-slate-400">jorge.salazar@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Calle Las Begonias 812, Miraflores</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-flame-100 text-[12px]" title="Rocky">🐕</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">1</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-slate">Sin cuenta</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-amber">CR</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">Camila Rojas</p><p class="text-[9.5px] text-slate-400">DNI 73451209</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 912 334 556</p>
+                    <p class="text-[9.5px] text-slate-400">camila.rojas@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Jr. Amazonas 120, Cercado</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-flame-100 text-[12px]" title="Canela">🐰</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">1</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-slate">Sin cuenta</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-emerald">AP</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">Andrés Paredes</p><p class="text-[9.5px] text-slate-400">DNI 28567431</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 999 120 340</p>
+                    <p class="text-[9.5px] text-slate-400">andres.paredes@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Av. Arequipa 1890, Lince</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-leaf-100 text-[12px]" title="Coco">🦜</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">1</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-slate">Sin cuenta</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-purple">VC</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">Valentina Cruz</p><p class="text-[9.5px] text-slate-400">DNI 75643210</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 934 220 118</p>
+                    <p class="text-[9.5px] text-slate-400">valentina.cruz@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Calle Los Álamos 55, Surco</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-navy-100 text-[12px]" title="Burbuja">🐠</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">1</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-slate">Sin cuenta</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="flex items-center gap-2.5">
+                      <div class="avatar avatar-sm avatar-navy">DH</div>
+                      <div><p class="text-[12px] font-semibold text-navy-950">Diego Herrera</p><p class="text-[9.5px] text-slate-400">DNI 46781235</p></div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="text-[10.5px] text-slate-600">+51 981 445 772</p>
+                    <p class="text-[9.5px] text-slate-400">diego.herrera@email.com</p>
+                  </td>
+                  <td class="max-w-[160px] text-[10.5px] text-slate-500">Av. Universitaria 3400, Los Olivos</td>
+                  <td>
+                    <div class="flex items-center gap-1">
+                      <span class="grid h-6 w-6 place-items-center rounded-full bg-navy-100 text-[12px]" title="Toby">🐶</span>
+                      <span class="ml-1 text-[10px] font-semibold text-slate-500">1</span>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-slate">Sin cuenta</span></td>
+                  <td class="text-right"><button class="btn btn-outline btn-sm">Ver ficha</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-100 px-5 py-3 text-[10.5px] text-slate-400">
+            <span>Mostrando 6 de 6 tutores</span>
+            <span>1 tutor con acceso al portal</span>
+          </div>
+        </section>
+
+        <!-- detalle -->
+        <div class="space-y-4 xl:col-span-4">
+          <section class="card overflow-hidden fade-up delay-1">
+            <div class="gradient-panel relative px-5 pb-5 pt-6">
+              <span class="material-symbols-rounded absolute -right-4 -top-4 text-white/10" style="font-size:120px">person</span>
+              <div class="relative flex items-center gap-3">
+                <div class="avatar avatar-xl border-2 border-white/30 bg-white/15 !text-white">MF</div>
+                <div class="min-w-0">
+                  <p class="text-[16px] font-extrabold text-white">María Fernández</p>
+                  <p class="text-[10.5px] text-navy-200">Tutora desde marzo 2024</p>
+                  <span class="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[9px] font-bold text-emerald-200 ring-1 ring-inset ring-emerald-300/30">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span> Cuenta activa
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="p-4">
+              <div class="space-y-2.5 text-[11px]">
+                <div class="flex items-center gap-2.5"><span class="material-symbols-rounded text-teal-600" style="font-size:17px">call</span><span class="text-slate-600">+51 987 112 233</span></div>
+                <div class="flex items-center gap-2.5"><span class="material-symbols-rounded text-teal-600" style="font-size:17px">mail</span><span class="truncate text-slate-600">maria.fernandez@email.com</span></div>
+                <div class="flex items-start gap-2.5"><span class="material-symbols-rounded text-teal-600" style="font-size:17px">location_on</span><span class="text-slate-600">Av. Los Cedros 245, San Isidro</span></div>
+                <div class="flex items-center gap-2.5"><span class="material-symbols-rounded text-teal-600" style="font-size:17px">badge</span><span class="text-slate-600">DNI 45872133</span></div>
+              </div>
+
+              <div class="mt-3 rounded-xl bg-flame-50 p-3">
+                <p class="text-[9px] font-bold uppercase tracking-wide text-flame-700">Nota interna</p>
+                <p class="mt-0.5 text-[10px] leading-4 text-flame-900">Tutora frecuente. Prefiere recordatorios por WhatsApp.</p>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Mascotas vinculadas</p>
+                <span class="badge badge-teal">2</span>
+              </div>
+              <div class="mt-2 space-y-2">
+                <a href="07-historial.html" class="flex items-center gap-2.5 rounded-xl border border-slate-100 p-2.5 transition hover:border-teal-200 hover:bg-teal-50/30">
+                  <span class="pet-face soft-teal h-9 w-9 !rounded-lg !text-[18px]">🐶</span>
+                  <div class="min-w-0 flex-1"><p class="text-[11.5px] font-semibold text-navy-950">Luna</p><p class="text-[9.5px] text-slate-400">Labrador · 3 años · 24.5 kg</p></div>
+                  <span class="material-symbols-rounded text-slate-300" style="font-size:16px">chevron_right</span>
+                </a>
+                <a href="07-historial.html" class="flex items-center gap-2.5 rounded-xl border border-slate-100 p-2.5 transition hover:border-teal-200 hover:bg-teal-50/30">
+                  <span class="pet-face soft-rose h-9 w-9 !rounded-lg !text-[18px]">🐱</span>
+                  <div class="min-w-0 flex-1"><p class="text-[11.5px] font-semibold text-navy-950">Milo</p><p class="text-[9.5px] text-slate-400">Mestizo · 2 años · 4.2 kg</p></div>
+                  <span class="material-symbols-rounded text-slate-300" style="font-size:16px">chevron_right</span>
+                </a>
+              </div>
+
+              <div class="mt-3 rounded-xl border border-emerald-100 bg-emerald-50/60 p-3">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-rounded text-emerald-600" style="font-size:17px">volunteer_activism</span>
+                  <p class="text-[10.5px] font-semibold text-emerald-900">Adopción de Mango</p>
+                  <span class="badge badge-emerald ml-auto">Aprobada</span>
+                </div>
+                <p class="mt-1 text-[9.5px] text-emerald-700">Solicitud aprobada el 18 de noviembre de 2026.</p>
+              </div>
+
+              <div class="mt-4 flex gap-2">
+                <button class="btn btn-primary btn-sm flex-1"><span class="material-symbols-rounded">edit</span> Editar</button>
+                <a href="10-mensajes.html" class="btn btn-outline btn-sm flex-1"><span class="material-symbols-rounded">chat</span> Mensaje</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-2">
+            <h2 class="section-title">Actividad reciente</h2>
+            <div class="timeline mt-3">
+              <div class="timeline-item">
+                <p class="text-[10.5px] font-semibold text-slate-700">Cita de Luna confirmada</p>
+                <p class="text-[9px] text-slate-400">Hoy · 08:12 · Control anual</p>
+              </div>
+              <div class="timeline-item amber">
+                <p class="text-[10.5px] font-semibold text-slate-700">Mensaje al Dr. Mendoza</p>
+                <p class="text-[9px] text-slate-400">Hoy · 08:40 · Seguimiento de Luna</p>
+              </div>
+              <div class="timeline-item navy">
+                <p class="text-[10.5px] font-semibold text-slate-700">Solicitud de adopción aprobada</p>
+                <p class="text-[9px] text-slate-400">18 nov · Mango</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-3">
+            <div class="flex items-start gap-2 rounded-xl bg-navy-50 p-3">
+              <span class="material-symbols-rounded text-navy-600" style="font-size:18px">shield</span>
+              <p class="text-[10px] leading-4 text-navy-800">Como tutora, María solo puede ver y editar sus propias mascotas, citas e historial. El alcance se valida en el backend.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Datos de demostración · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

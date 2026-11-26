@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Mascotas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Principal</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="02-dashboard-admin.html"><span class="material-symbols-rounded">dashboard</span> Dashboard</a>
+      </div>
+      <p class="nav-label mt-5">Gestión</p>
+      <div class="space-y-0.5">
+        <a class="nav-item active" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mascotas <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span></a>
+        <a class="nav-item" href="13-tutores.html"><span class="material-symbols-rounded">person</span> Tutores</a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Citas</a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial clínico</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+      <p class="nav-label mt-5">Operaciones</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="11-inventario.html"><span class="material-symbols-rounded">inventory_2</span> Inventario</a>
+      </div>
+      <p class="nav-label mt-5">Administración</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="12-usuarios.html"><span class="material-symbols-rounded">group</span> Usuarios y roles</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-teal">AT</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">Ana Torres</p><p class="text-[10.5px] text-navy-300">Administradora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Mascotas</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <button class="btn btn-outline btn-sm hidden md:inline-flex"><span class="material-symbols-rounded">search</span> Buscar</button>
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">Ana Torres</p><p class="text-[9.5px] font-medium text-slate-400">Administradora</p></div>
+          <div class="avatar avatar-sm avatar-navy">AT</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Gestión</p>
+          <h1 class="page-title">Mascotas</h1>
+          <p class="page-sub">11 pacientes registrados · 3 en adopción · 1 adoptado</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button class="btn btn-outline"><span class="material-symbols-rounded">download</span> Exportar</button>
+          <button class="btn btn-primary"><span class="material-symbols-rounded">pets</span> Registrar mascota</button>
+        </div>
+      </div>
+
+      <!-- mini stats -->
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="card card-pad !py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile h-9 w-9 rounded-lg bg-navy-50 text-navy-700"><span class="material-symbols-rounded" style="font-size:18px">pets</span></span>
+            <div><p class="text-[19px] font-extrabold leading-none text-navy-950">11</p><p class="text-[10px] text-slate-400">Total</p></div>
+          </div>
+        </div>
+        <div class="card card-pad !py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600"><span class="material-symbols-rounded" style="font-size:18px">check_circle</span></span>
+            <div><p class="text-[19px] font-extrabold leading-none text-navy-950">7</p><p class="text-[10px] text-slate-400">Activos</p></div>
+          </div>
+        </div>
+        <div class="card card-pad !py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile h-9 w-9 rounded-lg bg-purple-50 text-purple-600"><span class="material-symbols-rounded" style="font-size:18px">volunteer_activism</span></span>
+            <div><p class="text-[19px] font-extrabold leading-none text-navy-950">3</p><p class="text-[10px] text-slate-400">En adopción</p></div>
+          </div>
+        </div>
+        <div class="card card-pad !py-3.5">
+          <div class="flex items-center gap-3">
+            <span class="icon-tile h-9 w-9 rounded-lg bg-flame-50 text-flame-600"><span class="material-symbols-rounded" style="font-size:18px">home</span></span>
+            <div><p class="text-[19px] font-extrabold leading-none text-navy-950">1</p><p class="text-[10px] text-slate-400">Adoptado</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- filtros -->
+      <div class="card mt-5 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
+        <div class="input-icon flex-1">
+          <span class="material-symbols-rounded">search</span>
+          <input class="input" placeholder="Buscar por nombre, raza, microchip o tutor…" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select class="select w-auto">
+            <option>Todas las especies</option>
+            <option>Perro</option>
+            <option>Gato</option>
+            <option>Ave</option>
+            <option>Pez</option>
+            <option>Otro</option>
+          </select>
+          <select class="select w-auto">
+            <option>Todos los estados</option>
+            <option>Activo</option>
+            <option>En adopción</option>
+            <option>Adoptado</option>
+          </select>
+          <div class="flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <button class="grid h-8 w-8 place-items-center rounded-lg bg-white text-teal-600 shadow-sm" aria-label="Vista de tarjetas"><span class="material-symbols-rounded" style="font-size:18px">grid_view</span></button>
+            <button class="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:text-navy-900" aria-label="Vista de lista"><span class="material-symbols-rounded" style="font-size:18px">view_list</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- aviso adopción -->
+      <a href="08-adopciones.html" class="mt-4 flex items-center gap-3 rounded-xl border border-purple-100 bg-purple-50/60 px-4 py-3 transition hover:border-purple-200">
+        <span class="icon-tile h-9 w-9 rounded-lg bg-white text-purple-600 shadow-sm"><span class="material-symbols-rounded" style="font-size:19px">volunteer_activism</span></span>
+        <div class="min-w-0 flex-1">
+          <p class="text-[12px] font-semibold text-purple-900">Kira, Nube y Simón buscan un hogar</p>
+          <p class="text-[10.5px] text-purple-700/70">2 solicitudes pendientes de revisión para Kira.</p>
+        </div>
+        <span class="material-symbols-rounded text-purple-500" style="font-size:18px">arrow_forward</span>
+      </a>
+
+      <!-- grid -->
+      <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+
+        <!-- Luna -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-teal h-14 w-14 !text-[28px]">🐶</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="truncate text-[15px] font-bold text-navy-950">Luna</p>
+                  <p class="truncate text-[10.5px] text-slate-500">Labrador Retriever · Hembra</p>
+                </div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> María Fernández</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">3 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">24.5 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Hembra</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-flame-600"><span class="material-symbols-rounded" style="font-size:13px">warning</span> Alergia a pollo</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Milo -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up delay-1">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-rose h-14 w-14 !text-[28px]">🐱</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Milo</p><p class="truncate text-[10.5px] text-slate-500">Mestizo · Macho</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> María Fernández</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">2 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">4.2 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-teal">Cita hoy 12:00</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Rocky -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up delay-2">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-flame h-14 w-14 !text-[28px]">🐕</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Rocky</p><p class="truncate text-[10.5px] text-slate-500">Bulldog Francés · Macho</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Jorge Salazar</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">5 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">12.8 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500"><span class="material-symbols-rounded" style="font-size:13px">warning</span> Displasia cadera I</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Toby -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-navy h-14 w-14 !text-[28px]">🐶</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Toby</p><p class="truncate text-[10.5px] text-slate-500">Beagle · Macho</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Diego Herrera</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">2 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">11.4 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-teal">Estética 15:30</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Coco -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up delay-1">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-leaf h-14 w-14 !text-[28px]">🦜</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Coco</p><p class="truncate text-[10.5px] text-slate-500">Amazona · Macho</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Andrés Paredes</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">6 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">0.42 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-slate">Cita 24 nov</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Canela -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up delay-2">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-flame h-14 w-14 !text-[28px]">🐰</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Canela</p><p class="truncate text-[10.5px] text-slate-500">Conejo enano · Hembra</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Camila Rojas</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">1.2 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">1.6 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Hembra</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-teal">Vacuna 25 nov</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Burbuja -->
+        <a href="07-historial.html" class="card card-pad card-hover fade-up">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-navy h-14 w-14 !text-[28px]">🐠</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Burbuja</p><p class="truncate text-[10.5px] text-slate-500">Goldfish · Hembra</p></div>
+                <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Valentina Cruz</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">6 meses</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">0.05 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Hembra</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-slate">Cita 24 nov</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Kira -->
+        <a href="08-adopciones.html" class="card card-pad card-hover fade-up delay-1 !border-purple-100">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-purple h-14 w-14 !text-[28px]">🐕</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Kira</p><p class="truncate text-[10.5px] text-slate-500">Border Collie · Hembra</p></div>
+                <span class="badge badge-purple"><span class="dot"></span>En adopción</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person_off</span> Sin tutor asignado</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-purple-50/60 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Edad</p><p class="text-[11px] font-bold text-purple-900">1.5 años</p></div>
+            <div class="border-x border-purple-100"><p class="text-[9px] uppercase tracking-wide text-purple-400">Peso</p><p class="text-[11px] font-bold text-purple-900">16.3 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Sexo</p><p class="text-[11px] font-bold text-purple-900">Hembra</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-amber">2 solicitudes</span>
+            <span class="material-symbols-rounded text-purple-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Nube -->
+        <a href="08-adopciones.html" class="card card-pad card-hover fade-up delay-2 !border-purple-100">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-purple h-14 w-14 !text-[28px]">🐱</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Nube</p><p class="truncate text-[10.5px] text-slate-500">Siamés · Hembra</p></div>
+                <span class="badge badge-purple"><span class="dot"></span>En adopción</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person_off</span> Sin tutor asignado</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-purple-50/60 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Edad</p><p class="text-[11px] font-bold text-purple-900">1 año</p></div>
+            <div class="border-x border-purple-100"><p class="text-[9px] uppercase tracking-wide text-purple-400">Peso</p><p class="text-[11px] font-bold text-purple-900">3.1 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Sexo</p><p class="text-[11px] font-bold text-purple-900">Hembra</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-emerald">Disponible</span>
+            <span class="material-symbols-rounded text-purple-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Simón -->
+        <a href="08-adopciones.html" class="card card-pad card-hover fade-up !border-purple-100">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-purple h-14 w-14 !text-[28px]">🐕</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Simón</p><p class="truncate text-[10.5px] text-slate-500">Mestizo · Macho</p></div>
+                <span class="badge badge-purple"><span class="dot"></span>En adopción</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person_off</span> Sin tutor asignado</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-purple-50/60 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Edad</p><p class="text-[11px] font-bold text-purple-900">4 años</p></div>
+            <div class="border-x border-purple-100"><p class="text-[9px] uppercase tracking-wide text-purple-400">Peso</p><p class="text-[11px] font-bold text-purple-900">18.2 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-purple-400">Sexo</p><p class="text-[11px] font-bold text-purple-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-emerald">Disponible</span>
+            <span class="material-symbols-rounded text-purple-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+
+        <!-- Mango -->
+        <a href="08-adopciones.html" class="card card-pad card-hover fade-up delay-1">
+          <div class="flex items-start gap-3">
+            <span class="pet-face soft-flame h-14 w-14 !text-[28px]">🐕</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><p class="truncate text-[15px] font-bold text-navy-950">Mango</p><p class="truncate text-[10.5px] text-slate-500">Golden Retriever · Macho</p></div>
+                <span class="badge badge-slate"><span class="dot"></span>Adoptado</span>
+              </div>
+              <p class="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> María Fernández</p>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 px-3 py-2 text-center">
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Edad</p><p class="text-[11px] font-bold text-navy-900">2.5 años</p></div>
+            <div class="border-x border-slate-200"><p class="text-[9px] uppercase tracking-wide text-slate-400">Peso</p><p class="text-[11px] font-bold text-navy-900">28 kg</p></div>
+            <div><p class="text-[9px] uppercase tracking-wide text-slate-400">Sexo</p><p class="text-[11px] font-bold text-navy-900">Macho</p></div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="badge badge-emerald">Hogar encontrado</span>
+            <span class="material-symbols-rounded text-slate-300" style="font-size:17px">arrow_forward</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-4 text-[11px] text-slate-400 sm:flex-row">
+        <p>Mostrando 11 de 11 mascotas</p>
+        <div class="flex items-center gap-1">
+          <button class="btn btn-outline btn-sm btn-icon" disabled><span class="material-symbols-rounded">chevron_left</span></button>
+          <button class="grid h-7 w-7 place-items-center rounded-lg bg-navy-950 text-[11px] font-bold text-white">1</button>
+          <button class="btn btn-outline btn-sm btn-icon" disabled><span class="material-symbols-rounded">chevron_right</span></button>
+        </div>
+      </div>
+
+      <p class="mt-6 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Datos de demostración · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

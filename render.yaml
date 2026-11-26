@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: sica
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    buildCommand: npm run install:all && npm run db:deploy && npm run db:bootstrap && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES
+        value: 12h
+      - key: ADMIN_NAME
+        value: Administrador SICA
+      - key: ADMIN_EMAIL
+        value: admin@sica.com
+      # Render te pedirá este valor al crear el Blueprint (no se guarda en el repo).
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sica-db
+          property: connectionString
+
+databases:
+  - name: sica-db
+    plan: free
+    databaseName: sica
+    user: sica
+    region: oregon

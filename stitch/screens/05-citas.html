@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Citas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Principal</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="02-dashboard-admin.html"><span class="material-symbols-rounded">dashboard</span> Dashboard</a>
+      </div>
+      <p class="nav-label mt-5">Gestión</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mascotas</a>
+        <a class="nav-item" href="13-tutores.html"><span class="material-symbols-rounded">person</span> Tutores</a>
+        <a class="nav-item active" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Citas <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span></a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial clínico</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+      <p class="nav-label mt-5">Operaciones</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="11-inventario.html"><span class="material-symbols-rounded">inventory_2</span> Inventario</a>
+      </div>
+      <p class="nav-label mt-5">Administración</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="12-usuarios.html"><span class="material-symbols-rounded">group</span> Usuarios y roles</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-teal">AT</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">Ana Torres</p><p class="text-[10.5px] text-navy-300">Administradora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Citas</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">Ana Torres</p><p class="text-[9.5px] font-medium text-slate-400">Administradora</p></div>
+          <div class="avatar avatar-sm avatar-navy">AT</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Gestión</p>
+          <h1 class="page-title">Citas</h1>
+          <p class="page-sub">Agenda de la clínica · 14 citas registradas · 12 en noviembre</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="06-calendario.html" class="btn btn-outline"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+          <button class="btn btn-primary"><span class="material-symbols-rounded">add</span> Nueva cita</button>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Hoy</p><p class="stat-value mt-1.5 !text-[22px]">4</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-teal-50 text-teal-600"><span class="material-symbols-rounded" style="font-size:18px">today</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Confirmadas</p><p class="stat-value mt-1.5 !text-[22px]">3</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-emerald-50 text-emerald-600"><span class="material-symbols-rounded" style="font-size:18px">check_circle</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Pendientes</p><p class="stat-value mt-1.5 !text-[22px]">1</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-flame-50 text-flame-600"><span class="material-symbols-rounded" style="font-size:18px">schedule</span></div>
+        </div>
+        <div class="card card-pad stat-card !py-3.5">
+          <div><p class="stat-label">Atendidas</p><p class="stat-value mt-1.5 !text-[22px]">4</p></div>
+          <div class="icon-tile h-9 w-9 rounded-lg bg-navy-50 text-navy-700"><span class="material-symbols-rounded" style="font-size:18px">task_alt</span></div>
+        </div>
+      </div>
+
+      <!-- filtros -->
+      <div class="card mt-5 flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
+        <div class="flex flex-wrap gap-1.5">
+          <button class="chip active">Todas <span class="rounded-full bg-white/20 px-1.5 text-[9px]">14</span></button>
+          <button class="chip">Hoy <span class="rounded-full bg-slate-100 px-1.5 text-[9px]">4</span></button>
+          <button class="chip">Próximas</button>
+          <button class="chip">Pendientes</button>
+          <button class="chip">Atendidas</button>
+          <button class="chip">Canceladas</button>
+        </div>
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <div class="input-icon w-40">
+            <span class="material-symbols-rounded">search</span>
+            <input class="input !py-2" placeholder="Buscar mascota…" />
+          </div>
+          <select class="select w-auto !py-2">
+            <option>Todos los veterinarios</option>
+            <option>Dr. Carlos Mendoza</option>
+            <option>Dra. Paola Ríos</option>
+          </select>
+          <input class="input w-auto !py-2" type="date" value="2026-11-23" />
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <div class="space-y-5 xl:col-span-8">
+          <!-- Hoy -->
+          <section class="card fade-up">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-teal-500"></span>
+                <div>
+                  <h2 class="section-title">Hoy · Lunes 23 de noviembre</h2>
+                  <p class="section-sub">4 citas · 3 confirmadas y 1 pendiente</p>
+                </div>
+              </div>
+              <span class="badge badge-teal">Día actual</span>
+            </div>
+            <div class="p-3">
+              <!-- cita 1 -->
+              <div class="flex flex-col gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-teal-200 hover:bg-teal-50/20 sm:flex-row sm:items-center">
+                <div class="flex w-16 flex-none items-center gap-2 sm:block sm:text-center">
+                  <p class="text-[14px] font-extrabold text-navy-950">09:00</p>
+                  <p class="text-[9px] text-slate-400">30 min</p>
+                </div>
+                <div class="hidden h-10 w-px bg-slate-100 sm:block"></div>
+                <span class="pet-face soft-teal h-11 w-11 flex-none !text-[22px]">🐶</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-[13px] font-bold text-navy-950">Luna</p>
+                    <span class="badge badge-teal">Consulta</span>
+                    <span class="badge badge-emerald"><span class="dot"></span>Confirmada</span>
+                  </div>
+                  <p class="mt-0.5 truncate text-[11px] text-slate-500">Control anual y revisión dental</p>
+                  <p class="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> María Fernández · Dr. Carlos Mendoza</p>
+                </div>
+                <div class="flex flex-none items-center gap-1.5">
+                  <button class="btn btn-outline btn-sm"><span class="material-symbols-rounded">edit_calendar</span> Reprogramar</button>
+                  <button class="btn btn-primary btn-sm"><span class="material-symbols-rounded">play_arrow</span> Atender</button>
+                </div>
+              </div>
+              <!-- cita 2 -->
+              <div class="mt-2 flex flex-col gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-teal-200 hover:bg-teal-50/20 sm:flex-row sm:items-center">
+                <div class="flex w-16 flex-none items-center gap-2 sm:block sm:text-center">
+                  <p class="text-[14px] font-extrabold text-navy-950">10:30</p>
+                  <p class="text-[9px] text-slate-400">20 min</p>
+                </div>
+                <div class="hidden h-10 w-px bg-slate-100 sm:block"></div>
+                <span class="pet-face soft-flame h-11 w-11 flex-none !text-[22px]">🐕</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-[13px] font-bold text-navy-950">Rocky</p>
+                    <span class="badge badge-navy">Vacunación</span>
+                    <span class="badge badge-amber"><span class="dot"></span>Pendiente</span>
+                  </div>
+                  <p class="mt-0.5 truncate text-[11px] text-slate-500">Refuerzo vacuna antirrábica</p>
+                  <p class="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Jorge Salazar · Dr. Carlos Mendoza</p>
+                </div>
+                <div class="flex flex-none items-center gap-1.5">
+                  <button class="btn btn-outline btn-sm"><span class="material-symbols-rounded">check</span> Confirmar</button>
+                  <button class="btn btn-primary btn-sm"><span class="material-symbols-rounded">play_arrow</span> Atender</button>
+                </div>
+              </div>
+              <!-- cita 3 -->
+              <div class="mt-2 flex flex-col gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-teal-200 hover:bg-teal-50/20 sm:flex-row sm:items-center">
+                <div class="flex w-16 flex-none items-center gap-2 sm:block sm:text-center">
+                  <p class="text-[14px] font-extrabold text-navy-950">12:00</p>
+                  <p class="text-[9px] text-slate-400">30 min</p>
+                </div>
+                <div class="hidden h-10 w-px bg-slate-100 sm:block"></div>
+                <span class="pet-face soft-rose h-11 w-11 flex-none !text-[22px]">🐱</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-[13px] font-bold text-navy-950">Milo</p>
+                    <span class="badge badge-teal">Consulta</span>
+                    <span class="badge badge-emerald"><span class="dot"></span>Confirmada</span>
+                  </div>
+                  <p class="mt-0.5 truncate text-[11px] text-slate-500">Revisión por pérdida de apetito</p>
+                  <p class="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> María Fernández · Dra. Paola Ríos</p>
+                </div>
+                <div class="flex flex-none items-center gap-1.5">
+                  <button class="btn btn-outline btn-sm"><span class="material-symbols-rounded">edit_calendar</span> Reprogramar</button>
+                  <button class="btn btn-primary btn-sm"><span class="material-symbols-rounded">play_arrow</span> Atender</button>
+                </div>
+              </div>
+              <!-- cita 4 -->
+              <div class="mt-2 flex flex-col gap-3 rounded-xl border border-slate-100 p-3 transition hover:border-teal-200 hover:bg-teal-50/20 sm:flex-row sm:items-center">
+                <div class="flex w-16 flex-none items-center gap-2 sm:block sm:text-center">
+                  <p class="text-[14px] font-extrabold text-navy-950">15:30</p>
+                  <p class="text-[9px] text-slate-400">45 min</p>
+                </div>
+                <div class="hidden h-10 w-px bg-slate-100 sm:block"></div>
+                <span class="pet-face soft-navy h-11 w-11 flex-none !text-[22px]">🐶</span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <p class="text-[13px] font-bold text-navy-950">Toby</p>
+                    <span class="badge badge-flame">Estética</span>
+                    <span class="badge badge-emerald"><span class="dot"></span>Confirmada</span>
+                  </div>
+                  <p class="mt-0.5 truncate text-[11px] text-slate-500">Baño y corte de uñas</p>
+                  <p class="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><span class="material-symbols-rounded" style="font-size:13px">person</span> Diego Herrera · Dra. Paola Ríos</p>
+                </div>
+                <div class="flex flex-none items-center gap-1.5">
+                  <button class="btn btn-outline btn-sm"><span class="material-symbols-rounded">edit_calendar</span> Reprogramar</button>
+                  <button class="btn btn-primary btn-sm"><span class="material-symbols-rounded">play_arrow</span> Atender</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Próximas -->
+          <section class="card overflow-hidden fade-up">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 class="section-title">Próximas citas</h2>
+                <p class="section-sub">Del 24 al 30 de noviembre</p>
+              </div>
+              <button class="btn btn-ghost btn-sm">Ver todas <span class="material-symbols-rounded">arrow_forward</span></button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="table-sica">
+                <thead>
+                  <tr><th>Fecha</th><th>Mascota</th><th>Tutor</th><th>Veterinario</th><th>Tipo</th><th>Estado</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><p class="text-[12px] font-semibold text-navy-950">Mar 24 · 10:00</p></td>
+                    <td><div class="flex items-center gap-2"><span class="text-[16px]">🦜</span><span class="text-[12px] font-semibold">Coco</span></div></td>
+                    <td class="text-[11.5px]">Andrés Paredes</td>
+                    <td class="text-[11.5px]">Dr. Carlos Mendoza</td>
+                    <td><span class="badge badge-teal">Consulta</span></td>
+                    <td><span class="badge badge-amber">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td><p class="text-[12px] font-semibold text-navy-950">Mar 24 · 11:30</p></td>
+                    <td><div class="flex items-center gap-2"><span class="text-[16px]">🐠</span><span class="text-[12px] font-semibold">Burbuja</span></div></td>
+                    <td class="text-[11.5px]">Valentina Cruz</td>
+                    <td class="text-[11.5px]">Dra. Paola Ríos</td>
+                    <td><span class="badge badge-teal">Consulta</span></td>
+                    <td><span class="badge badge-amber">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td><p class="text-[12px] font-semibold text-navy-950">Mié 25 · 09:30</p></td>
+                    <td><div class="flex items-center gap-2"><span class="text-[16px]">🐰</span><span class="text-[12px] font-semibold">Canela</span></div></td>
+                    <td class="text-[11.5px]">Camila Rojas</td>
+                    <td class="text-[11.5px]">Dr. Carlos Mendoza</td>
+                    <td><span class="badge badge-navy">Vacunación</span></td>
+                    <td><span class="badge badge-emerald">Confirmada</span></td>
+                  </tr>
+                  <tr>
+                    <td><p class="text-[12px] font-semibold text-navy-950">Vie 28 · 08:30</p></td>
+                    <td><div class="flex items-center gap-2"><span class="text-[16px]">🐶</span><span class="text-[12px] font-semibold">Luna</span></div></td>
+                    <td class="text-[11.5px]">María Fernández</td>
+                    <td class="text-[11.5px]">Dr. Carlos Mendoza</td>
+                    <td><span class="badge badge-rose">Cirugía</span></td>
+                    <td><span class="badge badge-amber">Pendiente</span></td>
+                  </tr>
+                  <tr>
+                    <td><p class="text-[12px] font-semibold text-navy-950">Lun 30 · 10:00</p></td>
+                    <td><div class="flex items-center gap-2"><span class="text-[16px]">🐕</span><span class="text-[12px] font-semibold">Kira</span></div></td>
+                    <td class="text-[11.5px] text-slate-400">Sin tutor</td>
+                    <td class="text-[11.5px]">Dra. Paola Ríos</td>
+                    <td><span class="badge badge-purple">Pre-adopción</span></td>
+                    <td><span class="badge badge-amber">Pendiente</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- panel derecho -->
+        <div class="space-y-5 xl:col-span-4">
+          <section class="card card-pad fade-up delay-1">
+            <h2 class="section-title">Resumen del día</h2>
+            <p class="section-sub">Estado de las 4 citas de hoy</p>
+            <div class="mt-4 flex items-center gap-4">
+              <div class="donut !h-[108px] !w-[108px]" style="background: conic-gradient(#10b981 0 75%, #f59e0b 75% 100%)">
+                <div class="donut-center"><strong class="!text-[20px]">4</strong><span>citas</span></div>
+              </div>
+              <div class="flex-1 space-y-2.5 text-[11px]">
+                <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2 text-slate-600"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Confirmadas</span><span class="font-bold">3</span></div>
+                <div class="flex items-center justify-between"><span class="inline-flex items-center gap-2 text-slate-600"><span class="h-2 w-2 rounded-full bg-amber-500"></span>Pendientes</span><span class="font-bold">1</span></div>
+                <div class="flex items-center justify-between text-slate-400"><span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-slate-300"></span>Atendidas</span><span class="font-bold">0</span></div>
+                <div class="flex items-center justify-between text-slate-400"><span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-slate-300"></span>Canceladas</span><span class="font-bold">0</span></div>
+              </div>
+            </div>
+            <div class="mt-4 rounded-xl bg-flame-50 p-3">
+              <div class="flex gap-2">
+                <span class="material-symbols-rounded text-flame-600" style="font-size:18px">pending_actions</span>
+                <p class="text-[10.5px] leading-4 text-flame-800">1 cita sigue pendiente de confirmación. Envía un recordatorio a Jorge Salazar.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-2">
+            <div class="flex items-center justify-between">
+              <h2 class="section-title">Disponibilidad de veterinarios</h2>
+              <span class="text-[10px] text-slate-400">Turno mañana</span>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <div class="avatar avatar-sm avatar-teal">CM</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11.5px] font-semibold text-slate-700">Dr. Carlos Mendoza</p>
+                    <p class="text-[9.5px] text-slate-400">3 citas · 2 libres</p>
+                  </div>
+                  <span class="badge badge-emerald">Disponible</span>
+                </div>
+                <div class="progress mt-2"><span style="width:60%"></span></div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <div class="avatar avatar-sm avatar-purple">PR</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11.5px] font-semibold text-slate-700">Dra. Paola Ríos</p>
+                    <p class="text-[9.5px] text-slate-400">3 citas · 1 libre</p>
+                  </div>
+                  <span class="badge badge-amber">Casi llena</span>
+                </div>
+                <div class="progress warn mt-2"><span style="width:75%"></span></div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <div class="avatar avatar-sm avatar-amber">LR</div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11.5px] font-semibold text-slate-700">Lucía Ramos</p>
+                    <p class="text-[9.5px] text-slate-400">Recepción · turno completo</p>
+                  </div>
+                  <span class="badge badge-teal">Activa</span>
+                </div>
+                <div class="progress navy mt-2"><span style="width:100%"></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-3">
+            <h2 class="section-title">Acciones rápidas</h2>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <button class="flex items-center gap-2 rounded-xl border border-slate-100 px-3 py-2.5 text-[11.5px] font-semibold text-slate-600 transition hover:border-teal-200 hover:bg-teal-50/40 hover:text-teal-700"><span class="material-symbols-rounded text-teal-600" style="font-size:18px">add</span> Nueva cita</button>
+              <button class="flex items-center gap-2 rounded-xl border border-slate-100 px-3 py-2.5 text-[11.5px] font-semibold text-slate-600 transition hover:border-teal-200 hover:bg-teal-50/40 hover:text-teal-700"><span class="material-symbols-rounded text-navy-600" style="font-size:18px">notifications_active</span> Recordar</button>
+              <button class="flex items-center gap-2 rounded-xl border border-slate-100 px-3 py-2.5 text-[11.5px] font-semibold text-slate-600 transition hover:border-teal-200 hover:bg-teal-50/40 hover:text-teal-700"><span class="material-symbols-rounded text-flame-500" style="font-size:18px">print</span> Imprimir</button>
+              <button class="flex items-center gap-2 rounded-xl border border-slate-100 px-3 py-2.5 text-[11.5px] font-semibold text-slate-600 transition hover:border-teal-200 hover:bg-teal-50/40 hover:text-teal-700"><span class="material-symbols-rounded text-purple-500" style="font-size:18px">download</span> Exportar</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Datos de demostración · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

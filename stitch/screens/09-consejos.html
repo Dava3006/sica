@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Consejos de cuidado</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Principal</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="02-dashboard-admin.html"><span class="material-symbols-rounded">dashboard</span> Dashboard</a>
+      </div>
+      <p class="nav-label mt-5">Gestión</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mascotas</a>
+        <a class="nav-item" href="13-tutores.html"><span class="material-symbols-rounded">person</span> Tutores</a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Citas</a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial clínico</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item active" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span></a>
+      </div>
+      <p class="nav-label mt-5">Operaciones</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="11-inventario.html"><span class="material-symbols-rounded">inventory_2</span> Inventario</a>
+      </div>
+      <p class="nav-label mt-5">Administración</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="12-usuarios.html"><span class="material-symbols-rounded">group</span> Usuarios y roles</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-teal">AT</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">Ana Torres</p><p class="text-[10.5px] text-navy-300">Administradora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Consejos de cuidado</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">Ana Torres</p><p class="text-[9.5px] font-medium text-slate-400">Administradora</p></div>
+          <div class="avatar avatar-sm avatar-navy">AT</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Comunidad</p>
+          <h1 class="page-title">Consejos de cuidado</h1>
+          <p class="page-sub">Guías prácticas para el bienestar de cada especie</p>
+        </div>
+        <button class="btn btn-outline"><span class="material-symbols-rounded">bookmark_add</span> Guardar guía</button>
+      </div>
+
+      <!-- hero búsqueda -->
+      <section class="gradient-panel relative mt-5 overflow-hidden rounded-2xl p-5 shadow-float sm:p-7 fade-up delay-1">
+        <div class="hero-grid absolute inset-0"></div>
+        <span class="material-symbols-rounded absolute -right-8 -top-8 text-white/5" style="font-size:220px">lightbulb</span>
+        <div class="relative mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-teal-200">
+            <span class="material-symbols-rounded" style="font-size:14px">menu_book</span> Biblioteca de cuidado
+          </span>
+          <h2 class="mt-3 text-[26px] font-extrabold leading-tight text-white sm:text-[30px]">Todo lo que necesitas para cuidar mejor.</h2>
+          <p class="mt-1.5 text-[12px] text-navy-200">Consejos revisados por el equipo veterinario de SICA.</p>
+          <div class="mt-5 flex flex-col gap-2 sm:flex-row">
+            <div class="input-icon flex-1">
+              <span class="material-symbols-rounded">search</span>
+              <input class="input !py-3" placeholder="Busca un consejo, especie o categoría…" />
+            </div>
+            <button class="btn btn-primary !px-5 !py-3">Buscar</button>
+          </div>
+          <div class="mt-3 flex flex-wrap justify-center gap-2">
+            <button class="chip !border-white/15 !bg-white/10 !text-white hover:!border-white/30">Salud</button>
+            <button class="chip !border-white/15 !bg-white/10 !text-white hover:!border-white/30">Alimentación</button>
+            <button class="chip !border-white/15 !bg-white/10 !text-white hover:!border-white/30">Higiene</button>
+            <button class="chip !border-white/15 !bg-white/10 !text-white hover:!border-white/30">Bienestar</button>
+            <button class="chip !border-white/15 !bg-white/10 !text-white hover:!border-white/30">Emergencias</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- filtros especie -->
+      <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap gap-1.5">
+          <button class="chip active"><span class="material-symbols-rounded" style="font-size:15px">apps</span> Todos</button>
+          <button class="chip">🐶 Perro</button>
+          <button class="chip">🐱 Gato</button>
+          <button class="chip">🦜 Ave</button>
+          <button class="chip">🐠 Pez</button>
+          <button class="chip">🐰 Otro</button>
+        </div>
+        <p class="text-[11px] text-slate-400">28 consejos · 6 categorías</p>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <!-- tips -->
+        <div class="space-y-4 xl:col-span-8">
+          <!-- destacado -->
+          <article class="card card-hover overflow-hidden fade-up">
+            <div class="grid md:grid-cols-[1.1fr_1fr]">
+              <div class="soft-teal relative flex min-h-[180px] items-center justify-center p-6">
+                <span class="text-[76px]">🏠</span>
+                <span class="absolute left-4 top-4 badge badge-teal">Guía destacada</span>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2">
+                  <span class="badge badge-emerald">Bienestar</span>
+                  <span class="badge badge-slate">Todos</span>
+                  <span class="ml-auto text-[9.5px] text-slate-400">6 min de lectura</span>
+                </div>
+                <h2 class="mt-2 text-[18px] font-extrabold text-navy-950">Prepara tu hogar para un nuevo integrante</h2>
+                <p class="mt-1.5 text-[11.5px] leading-5 text-slate-500">Antes de la llegada: espacios seguros, productos tóxicos fuera de alcance, un rincón tranquilo y una visita veterinaria inicial. Una buena preparación reduce el estrés y evita accidentes.</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  <span class="rounded-full bg-slate-50 px-2 py-0.5 text-[9.5px] text-slate-500">Espacio seguro</span>
+                  <span class="rounded-full bg-slate-50 px-2 py-0.5 text-[9.5px] text-slate-500">Primera visita</span>
+                  <span class="rounded-full bg-slate-50 px-2 py-0.5 text-[9.5px] text-slate-500">Kit básico</span>
+                </div>
+                <button class="btn btn-primary btn-sm mt-4">Leer guía <span class="material-symbols-rounded">arrow_forward</span></button>
+              </div>
+            </div>
+          </article>
+
+          <div class="grid gap-4 md:grid-cols-2">
+            <article class="card card-pad card-hover fade-up">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-teal-50 text-teal-600"><span class="material-symbols-rounded">stethoscope</span></span>
+                <span class="badge badge-teal">Salud</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Una revisión veterinaria al año</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Los chequeos preventivos detectan problemas antes de que aparezcan los síntomas. Lleva un registro de peso y vacunas.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Todos</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up delay-1">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-navy-50 text-navy-700"><span class="material-symbols-rounded">water_drop</span></span>
+                <span class="badge badge-teal">Alimentación</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Agua limpia y fresca todo el día</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Cambia el agua al menos dos veces al día y lava el bebedero. En gatos, una fuente puede estimular la hidratación.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Todos</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-flame-50 text-flame-600"><span class="material-symbols-rounded">medical_services</span></span>
+                <span class="badge badge-rose">Emergencias</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Prepara un botiquín básico</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Gasas, antiséptico, termómetro, pinzas y los contactos de tu veterinario. Revísalo cada seis meses.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Todos</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up delay-1">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-amber-50 text-amber-600"><span class="material-symbols-rounded">wb_sunny</span></span>
+                <span class="badge badge-rose">Emergencias</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Evita el golpe de calor</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Nunca dejes a una mascota en el auto. Pasea temprano, lleva agua y busca sombra en días calurosos.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Todos</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-leaf-50 text-leaf-600"><span class="material-symbols-rounded">directions_walk</span></span>
+                <span class="badge badge-leaf !bg-leaf-50 !text-leaf-700 !border-leaf-200">Ejercicio</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Paseos diarios y sniff time</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Olfatear es ejercicio mental. Combina caminatas con momentos sin prisa para que explore su entorno.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Perro</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up delay-1">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-purple-50 text-purple-600"><span class="material-symbols-rounded">cleaning_services</span></span>
+                <span class="badge badge-purple">Higiene</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Arena limpia y caja amplia</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Retira los desechos a diario y cambia la arena por completo cada semana. La caja debe ser más larga que el gato.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Gato</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-rose-50 text-rose-600"><span class="material-symbols-rounded">local_florist</span></span>
+                <span class="badge badge-teal">Salud</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Cuidado con las plantas tóxicas</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Lirios, tulipanes y algunas plantas de interior son peligrosas para los gatos. Verifica antes de decorar.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Gato</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+
+            <article class="card card-pad card-hover fade-up delay-1">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile bg-navy-50 text-navy-700"><span class="material-symbols-rounded">flutter_dash</span></span>
+                <span class="badge badge-emerald">Bienestar</span>
+              </div>
+              <h3 class="mt-3 text-[13px] font-bold text-navy-950">Una jaula espaciosa y estimulante</h3>
+              <p class="mt-1 text-[11px] leading-4 text-slate-500">Las aves necesitan espacio para volar, juguetes para picar y rutinas. Evita el humo y las corrientes de aire.</p>
+              <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                <span class="badge badge-slate">Ave</span>
+                <span class="link inline-flex items-center gap-1 text-[10.5px]">Leer más <span class="material-symbols-rounded" style="font-size:13px">arrow_forward</span></span>
+              </div>
+            </article>
+          </div>
+
+          <div class="flex items-center justify-center pt-1">
+            <button class="btn btn-outline">Cargar más consejos <span class="material-symbols-rounded">expand_more</span></button>
+          </div>
+        </div>
+
+        <!-- sidebar -->
+        <div class="space-y-4 xl:col-span-4">
+          <section class="card overflow-hidden fade-up delay-1">
+            <div class="bg-rose-500 px-5 py-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-rounded text-white">emergency</span>
+                <h2 class="text-[13px] font-bold text-white">Señales de urgencia</h2>
+              </div>
+              <p class="mt-0.5 text-[10.5px] text-rose-100">Acude de inmediato si observas:</p>
+            </div>
+            <div class="divide-y divide-rose-50">
+              <div class="flex items-center gap-2.5 px-4 py-2.5"><span class="material-symbols-rounded text-rose-500" style="font-size:17px">sick</span><p class="text-[11px] text-slate-600">Vómitos o diarrea persistentes</p></div>
+              <div class="flex items-center gap-2.5 px-4 py-2.5"><span class="material-symbols-rounded text-rose-500" style="font-size:17px">air</span><p class="text-[11px] text-slate-600">Dificultad para respirar</p></div>
+              <div class="flex items-center gap-2.5 px-4 py-2.5"><span class="material-symbols-rounded text-rose-500" style="font-size:17px">bloodtype</span><p class="text-[11px] text-slate-600">Sangrado que no se detiene</p></div>
+              <div class="flex items-center gap-2.5 px-4 py-2.5"><span class="material-symbols-rounded text-rose-500" style="font-size:17px">bolt</span><p class="text-[11px] text-slate-600">Convulsiones o desmayos</p></div>
+              <div class="flex items-center gap-2.5 px-4 py-2.5"><span class="material-symbols-rounded text-rose-500" style="font-size:17px">science</span><p class="text-[11px] text-slate-600">Ingestión de tóxicos</p></div>
+            </div>
+            <div class="border-t border-rose-100 bg-rose-50/60 px-4 py-3">
+              <p class="text-[10px] font-semibold text-rose-800">Emergencias SICA</p>
+              <p class="mt-0.5 text-[15px] font-extrabold text-rose-700">+51 987 654 321</p>
+              <a href="10-mensajes.html" class="btn btn-danger btn-sm mt-2 w-full"><span class="material-symbols-rounded">chat</span> Abrir canal de emergencias</a>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-2">
+            <div class="flex items-center gap-2">
+              <span class="icon-tile h-8 w-8 rounded-lg bg-teal-50 text-teal-600"><span class="material-symbols-rounded" style="font-size:17px">checklist</span></span>
+              <div><h2 class="text-[13px] font-bold text-navy-950">Checklist nuevo integrante</h2><p class="text-[10px] text-slate-400">Antes de la llegada</p></div>
+            </div>
+            <div class="mt-3 space-y-2">
+              <label class="flex items-start gap-2 text-[10.5px] text-slate-600"><input type="checkbox" class="checkbox mt-0.5" checked /> Comida adecuada y bebedero</label>
+              <label class="flex items-start gap-2 text-[10.5px] text-slate-600"><input type="checkbox" class="checkbox mt-0.5" checked /> Cama y zona tranquila</label>
+              <label class="flex items-start gap-2 text-[10.5px] text-slate-600"><input type="checkbox" class="checkbox mt-0.5" /> Transportadora o correa</label>
+              <label class="flex items-start gap-2 text-[10.5px] text-slate-600"><input type="checkbox" class="checkbox mt-0.5" /> Juguetes y rascador</label>
+              <label class="flex items-start gap-2 text-[10.5px] text-slate-600"><input type="checkbox" class="checkbox mt-0.5" /> Cita veterinaria inicial</label>
+            </div>
+            <div class="mt-3 rounded-lg bg-teal-50 p-2.5 text-[10px] leading-4 text-teal-800">Descarga la guía completa en PDF y compártela con tu familia.</div>
+            <button class="btn btn-outline btn-sm mt-2 w-full"><span class="material-symbols-rounded">download</span> Descargar checklist</button>
+          </section>
+
+          <section class="card card-pad fade-up delay-3">
+            <div class="flex items-center gap-2">
+              <span class="icon-tile h-8 w-8 rounded-lg bg-flame-50 text-flame-600"><span class="material-symbols-rounded" style="font-size:17px">quiz</span></span>
+              <h2 class="text-[13px] font-bold text-navy-950">¿Sabías que…?</h2>
+            </div>
+            <p class="mt-3 text-[11px] leading-5 text-slate-600">Los gatos necesitan <strong>al menos 2 cm de agua</strong> en el bebedero para beber cómodamente. Una fuente con flujo continuo puede aumentar su consumo hasta un 30%.</p>
+            <a href="#" class="link mt-2 inline-flex items-center gap-1 text-[10.5px]">Ver fuente del consejo <span class="material-symbols-rounded" style="font-size:13px">open_in_new</span></a>
+          </section>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Contenido de demostración revisado por el equipo veterinario · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

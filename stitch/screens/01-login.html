@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Iniciar sesión</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body class="bg-white">
+  <div class="grid min-h-screen bg-white lg:grid-cols-[1.02fr_1fr]">
+
+    <!-- Formulario -->
+    <div class="flex flex-col justify-center px-5 py-10 sm:px-12 lg:px-14 xl:px-20">
+      <div class="mx-auto w-full max-w-[430px] fade-up">
+        <a href="../index.html" class="inline-block">
+          <img src="../assets/logo.png" alt="SICA · Sistema Integrado de Cuidados Animales" class="h-16 w-auto" />
+        </a>
+
+        <span class="mt-8 inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-teal-700 ring-1 ring-inset ring-teal-200">
+          <span class="material-symbols-rounded" style="font-size:14px">verified_user</span>
+          Acceso seguro
+        </span>
+
+        <h1 class="mt-4 text-[32px] font-extrabold tracking-tight text-navy-950">Bienvenido de nuevo</h1>
+        <p class="mt-2 text-[13.5px] leading-6 text-slate-500">
+          Ingresa para gestionar el cuidado de las mascotas, sus historias clínicas y las adopciones de SICA.
+        </p>
+
+        <form class="mt-7 space-y-4">
+          <div>
+            <label class="field-label" for="email">Correo electrónico <span class="text-rose-500">*</span></label>
+            <div class="input-icon">
+              <span class="material-symbols-rounded">mail</span>
+              <input id="email" class="input" type="email" value="admin@sica.com" placeholder="tu@sica.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label class="field-label" for="password">Contraseña <span class="text-rose-500">*</span></label>
+              <a href="#" class="text-[11.5px] font-semibold text-teal-600 hover:underline">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="input-icon">
+              <span class="material-symbols-rounded">lock</span>
+              <input id="password" class="input pr-11" type="password" value="admin123" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" class="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Mostrar contraseña">
+                <span class="material-symbols-rounded" style="font-size:18px">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="flex cursor-pointer items-center gap-2 text-[12px] text-slate-500">
+            <input class="checkbox" type="checkbox" checked />
+            Mantener mi sesión iniciada en este equipo
+          </label>
+
+          <a href="02-dashboard-admin.html" class="btn btn-primary w-full py-3 text-[13.5px]">
+            Iniciar sesión
+            <span class="material-symbols-rounded" style="font-size:18px">arrow_forward</span>
+          </a>
+        </form>
+
+        <div class="my-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+          <span class="h-px flex-1 bg-slate-200"></span>
+          Cuentas de demostración
+          <span class="h-px flex-1 bg-slate-200"></span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button class="flex items-center gap-2.5 rounded-xl border border-navy-100 bg-navy-50/70 px-3 py-2.5 text-left transition hover:border-navy-300">
+            <span class="avatar avatar-sm avatar-navy">AT</span>
+            <span class="min-w-0">
+              <span class="block truncate text-[11.5px] font-semibold text-navy-900">Administrador</span>
+              <span class="block truncate text-[10px] text-slate-500">admin@sica.com</span>
+            </span>
+          </button>
+          <button class="flex items-center gap-2.5 rounded-xl border border-teal-100 bg-teal-50/70 px-3 py-2.5 text-left transition hover:border-teal-300">
+            <span class="avatar avatar-sm avatar-teal">CM</span>
+            <span class="min-w-0">
+              <span class="block truncate text-[11.5px] font-semibold text-navy-900">Veterinario</span>
+              <span class="block truncate text-[10px] text-slate-500">vet@sica.com</span>
+            </span>
+          </button>
+          <button class="flex items-center gap-2.5 rounded-xl border border-amber-100 bg-amber-50/70 px-3 py-2.5 text-left transition hover:border-amber-300">
+            <span class="avatar avatar-sm avatar-amber">LR</span>
+            <span class="min-w-0">
+              <span class="block truncate text-[11.5px] font-semibold text-navy-900">Recepción</span>
+              <span class="block truncate text-[10px] text-slate-500">recepcion@sica.com</span>
+            </span>
+          </button>
+          <button class="flex items-center gap-2.5 rounded-xl border border-purple-100 bg-purple-50/70 px-3 py-2.5 text-left transition hover:border-purple-300">
+            <span class="avatar avatar-sm avatar-purple">MF</span>
+            <span class="min-w-0">
+              <span class="block truncate text-[11.5px] font-semibold text-navy-900">Tutor</span>
+              <span class="block truncate text-[10px] text-slate-500">tutor@sica.com</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="mt-7 text-center text-[10.5px] leading-5 text-slate-400">
+          SICA · Sistema Integrado de Cuidados Animales<br />
+          Clínica veterinaria y programa de adopciones
+        </p>
+      </div>
+    </div>
+
+    <!-- Panel de marca -->
+    <div class="gradient-panel relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between">
+      <div class="hero-grid absolute inset-0"></div>
+      <span class="material-symbols-rounded absolute -right-10 top-24 text-white/5" style="font-size:280px">pets</span>
+      <span class="material-symbols-rounded absolute -left-8 bottom-10 text-white/5" style="font-size:220px">favorite</span>
+
+      <div class="relative px-12 pb-8 pt-12 xl:px-16">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark">
+            <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+            <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+          </div>
+          <div>
+            <p class="brand-title">SICA</p>
+            <p class="brand-sub">Cuidados Animales</p>
+          </div>
+        </div>
+
+        <span class="mt-12 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-teal-100 backdrop-blur">
+          <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span>
+          Clínica + adopciones
+        </span>
+
+        <h2 class="mt-5 max-w-lg text-[38px] font-extrabold leading-[1.08] tracking-tight text-white">
+          Todo el cuidado de tus pacientes, en un solo lugar.
+        </h2>
+        <p class="mt-4 max-w-md text-[13.5px] leading-6 text-navy-200">
+          Historias clínicas, agenda, vacunas, adopciones, mensajería y farmacia conectados para que cada mascota reciba el seguimiento que merece.
+        </p>
+
+        <div class="mt-9 grid max-w-lg grid-cols-2 gap-3">
+          <div class="glass rounded-2xl p-4">
+            <span class="material-symbols-rounded text-teal-300">stethoscope</span>
+            <p class="mt-2 text-[12.5px] font-semibold text-white">Historial clínico centralizado</p>
+            <p class="mt-1 text-[10.5px] leading-4 text-navy-200">Consultas, tratamientos y vacunas siempre a mano.</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <span class="material-symbols-rounded text-flame-300">calendar_month</span>
+            <p class="mt-2 text-[12.5px] font-semibold text-white">Agenda sin cruces</p>
+            <p class="mt-1 text-[10.5px] leading-4 text-navy-200">Citas por veterinario, fecha y estado.</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <span class="material-symbols-rounded text-rose-300">volunteer_activism</span>
+            <p class="mt-2 text-[12.5px] font-semibold text-white">Adopciones con seguimiento</p>
+            <p class="mt-1 text-[10.5px] leading-4 text-navy-200">Publica mascotas y gestiona cada solicitud.</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <span class="material-symbols-rounded text-leaf-300">inventory_2</span>
+            <p class="mt-2 text-[12.5px] font-semibold text-white">Inventario bajo control</p>
+            <p class="mt-1 text-[10.5px] leading-4 text-navy-200">Stock mínimo, vencimientos y movimientos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative mx-12 mb-10 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.06] py-4 backdrop-blur xl:mx-16">
+        <div class="px-4 text-center">
+          <p class="text-[22px] font-extrabold text-white">11</p>
+          <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-navy-200">Pacientes</p>
+        </div>
+        <div class="px-4 text-center">
+          <p class="text-[22px] font-extrabold text-white">4</p>
+          <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-navy-200">Citas hoy</p>
+        </div>
+        <div class="px-4 text-center">
+          <p class="text-[22px] font-extrabold text-white">3</p>
+          <p class="mt-0.5 text-[10px] uppercase tracking-[0.12em] text-navy-200">En adopción</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Stitch UI kit</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/stitch.css" />
+</head>
+<body class="bg-[#f5f7fb]">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-5 sm:px-8">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img src="assets/logo.png" alt="SICA" class="h-9 w-auto" />
+      </a>
+      <span class="hidden rounded-full bg-teal-50 px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.14em] text-teal-700 ring-1 ring-inset ring-teal-200 sm:inline-flex">Stitch UI kit</span>
+      <nav class="ml-auto hidden items-center gap-1 md:flex">
+        <a href="#pantallas" class="rounded-lg px-3 py-2 text-[12px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-navy-900">Pantallas</a>
+        <a href="#stitch" class="rounded-lg px-3 py-2 text-[12px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-navy-900">Usar en Stitch</a>
+        <a href="#sistema" class="rounded-lg px-3 py-2 text-[12px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-navy-900">Design system</a>
+        <a href="#datos" class="rounded-lg px-3 py-2 text-[12px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-navy-900">Datos demo</a>
+      </nav>
+      <a href="screens/02-dashboard-admin.html" class="btn btn-primary btn-sm ml-auto md:ml-0">
+        <span class="material-symbols-rounded">play_arrow</span> Abrir demo
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="gradient-panel relative overflow-hidden">
+    <div class="hero-grid absolute inset-0"></div>
+    <span class="material-symbols-rounded absolute -right-16 top-10 text-white/5" style="font-size:340px">pets</span>
+    <div class="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+      <div class="fade-up">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-teal-200 backdrop-blur">
+          <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span> Google Stitch · UI kit
+        </span>
+        <h1 class="mt-5 max-w-xl text-[42px] font-extrabold leading-[1.03] tracking-tight text-white sm:text-[54px]">
+          SICA, listo para<br /><span class="text-teal-300">rediseñar.</span>
+        </h1>
+        <p class="mt-4 max-w-lg text-[13.5px] leading-6 text-navy-200">
+          Copia de diseño del sistema de cuidados animales: 13 pantallas navegables en HTML + Tailwind, con la paleta, los componentes, los datos demo y prompts listos para pegar en Google Stitch.
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-2">
+          <a href="#pantallas" class="btn bg-white !px-5 !py-3 text-navy-950 hover:bg-teal-50"><span class="material-symbols-rounded">grid_view</span> Ver las 13 pantallas</a>
+          <a href="prompts/00-global.md" class="btn border-white/20 bg-white/10 !px-5 !py-3 text-white hover:bg-white/15"><span class="material-symbols-rounded">auto_awesome</span> Prompt global</a>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[10.5px] font-semibold text-navy-200">
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded text-teal-300" style="font-size:15px">check_circle</span> 13 pantallas</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded text-teal-300" style="font-size:15px">check_circle</span> HTML + Tailwind</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded text-teal-300" style="font-size:15px">check_circle</span> Datos reales del seed</span>
+          <span class="inline-flex items-center gap-1.5"><span class="material-symbols-rounded text-teal-300" style="font-size:15px">check_circle</span> Responsive</span>
+        </div>
+      </div>
+
+      <!-- Mini mockup collage -->
+      <div class="relative hidden lg:block">
+        <div class="absolute -left-6 top-6 w-[86%] -rotate-2 rounded-2xl border border-white/10 bg-white/[0.07] p-2 backdrop-blur">
+          <div class="rounded-xl bg-white p-3 shadow-float">
+            <div class="flex items-center gap-2">
+              <span class="grid h-7 w-7 place-items-center rounded-lg bg-teal-500 text-[14px] text-white">🐾</span>
+              <div class="flex-1"><div class="h-1.5 w-16 rounded bg-navy-900/80"></div><div class="mt-1 h-1 w-10 rounded bg-slate-200"></div></div>
+              <div class="h-4 w-8 rounded-full bg-teal-50"></div>
+            </div>
+            <div class="mt-3 grid grid-cols-3 gap-1.5">
+              <div class="rounded-lg bg-teal-50 p-2"><div class="h-1 w-6 rounded bg-teal-300"></div><div class="mt-1.5 h-3 w-8 rounded bg-teal-500/80"></div></div>
+              <div class="rounded-lg bg-navy-50 p-2"><div class="h-1 w-6 rounded bg-navy-200"></div><div class="mt-1.5 h-3 w-8 rounded bg-navy-700/80"></div></div>
+              <div class="rounded-lg bg-flame-50 p-2"><div class="h-1 w-6 rounded bg-flame-200"></div><div class="mt-1.5 h-3 w-8 rounded bg-flame-500/80"></div></div>
+            </div>
+            <div class="mt-2 flex items-end gap-1.5 rounded-lg bg-slate-50 p-2" style="height:64px">
+              <div class="w-full rounded-sm bg-teal-500" style="height:36%"></div>
+              <div class="w-full rounded-sm bg-teal-500" style="height:58%"></div>
+              <div class="w-full rounded-sm bg-teal-500" style="height:44%"></div>
+              <div class="w-full rounded-sm bg-teal-500" style="height:76%"></div>
+              <div class="w-full rounded-sm bg-teal-500" style="height:62%"></div>
+              <div class="w-full rounded-sm bg-teal-500" style="height:92%"></div>
+              <div class="w-full rounded-sm bg-teal-300" style="height:70%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative ml-auto mt-24 w-[78%] rotate-2 rounded-2xl border border-white/10 bg-white/[0.07] p-2 backdrop-blur">
+          <div class="rounded-xl bg-white p-3 shadow-float">
+            <div class="flex items-center gap-2">
+              <div class="grid h-8 w-8 place-items-center rounded-full bg-rose-100 text-[16px]">🐶</div>
+              <div class="flex-1"><div class="h-1.5 w-14 rounded bg-navy-900/80"></div><div class="mt-1 h-1 w-20 rounded bg-slate-200"></div></div>
+              <div class="rounded-full bg-emerald-50 px-2 py-0.5 text-[7px] font-bold text-emerald-700">Activa</div>
+            </div>
+            <div class="mt-2.5 flex items-center gap-2 rounded-lg bg-teal-50 p-2">
+              <span class="text-[14px]">📅</span>
+              <div class="flex-1"><div class="h-1 w-24 rounded bg-teal-600/60"></div><div class="mt-1 h-1 w-16 rounded bg-teal-300"></div></div>
+              <span class="text-[7px] font-bold text-teal-700">09:00</span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[7px] font-semibold text-slate-500">Peso 24.5 kg</span>
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[7px] font-semibold text-slate-500">3 años</span>
+              <span class="rounded-full bg-flame-50 px-2 py-0.5 text-[7px] font-semibold text-flame-700">Alergia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="absolute -bottom-5 left-0 flex items-center gap-2 rounded-xl border border-white/15 bg-navy-950/80 px-3 py-2 backdrop-blur">
+          <span class="grid h-7 w-7 place-items-center rounded-lg bg-teal-500 text-white"><span class="material-symbols-rounded fill" style="font-size:15px">favorite</span></span>
+          <div><p class="text-[10px] font-bold text-white">Diseñado para cuidar</p><p class="text-[8px] text-navy-300">Clínica · adopciones · comunidad</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <div class="border-b border-slate-200 bg-white">
+    <div class="mx-auto grid max-w-[1280px] grid-cols-2 divide-x divide-slate-100 px-5 sm:px-8 md:grid-cols-4">
+      <div class="py-5 pr-4"><p class="text-[26px] font-extrabold text-navy-950">13</p><p class="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Pantallas</p></div>
+      <div class="py-5 pl-4 md:px-5"><p class="text-[26px] font-extrabold text-navy-950">40+</p><p class="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Componentes</p></div>
+      <div class="border-t border-slate-100 py-5 pr-4 md:border-t-0 md:px-5"><p class="text-[26px] font-extrabold text-navy-950">4</p><p class="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Roles</p></div>
+      <div class="border-t border-slate-100 py-5 pl-4 md:border-t-0 md:pl-5"><p class="text-[26px] font-extrabold text-navy-950">100%</p><p class="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Datos demo</p></div>
+    </div>
+  </div>
+
+  <!-- Pantallas -->
+  <main id="pantallas" class="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:py-16">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">Recorrido completo</p>
+        <h2 class="text-[28px] font-extrabold tracking-tight text-navy-950">Las pantallas de SICA</h2>
+        <p class="mt-1 text-[12.5px] text-slate-500">Todas navegables entre sí. Abre cualquiera y recorre el sistema desde el menú lateral.</p>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="chip active !cursor-default">Todas</span>
+        <span class="chip !cursor-default">Paneles</span>
+        <span class="chip !cursor-default">Gestión</span>
+        <span class="chip !cursor-default">Comunidad</span>
+        <span class="chip !cursor-default">Operaciones</span>
+      </div>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- 01 Login -->
+      <a href="screens/01-login.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-teal-800">
+          <div class="hero-grid absolute inset-0"></div>
+          <div class="absolute -right-4 -top-2 text-[90px] opacity-10">🐾</div>
+          <div class="absolute inset-x-5 bottom-4 top-5 rounded-xl bg-white/95 p-3 shadow-float transition group-hover:-translate-y-1">
+            <img src="assets/logo.png" alt="" class="h-5 w-auto" />
+            <div class="mt-2 h-1.5 w-24 rounded bg-slate-200"></div>
+            <div class="mt-1.5 h-4 rounded border border-slate-200 bg-slate-50"></div>
+            <div class="mt-1 h-4 rounded border border-slate-200 bg-slate-50"></div>
+            <div class="mt-1.5 h-4 rounded bg-teal-500"></div>
+          </div>
+          <span class="absolute left-3 top-3 rounded-full bg-white/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-200 backdrop-blur">01 · Acceso</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Iniciar sesión</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Acceso por rol, cuentas demo y panel de marca.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Login</span><span class="badge badge-slate">4 roles</span></div>
+        </div>
+      </a>
+
+      <!-- 02 Dashboard admin -->
+      <a href="screens/02-dashboard-admin.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-slate-50 via-teal-50 to-navy-100 p-4">
+          <div class="flex h-full gap-2">
+            <div class="w-10 rounded-lg bg-navy-950 p-1.5">
+              <div class="h-2 w-2 rounded bg-teal-400"></div>
+              <div class="mt-2 space-y-1"><div class="h-1 rounded bg-white/20"></div><div class="h-1 rounded bg-white/20"></div><div class="h-1 rounded bg-white/20"></div><div class="h-1 rounded bg-white/20"></div></div>
+            </div>
+            <div class="flex-1">
+              <div class="grid grid-cols-3 gap-1">
+                <div class="rounded bg-white p-1.5 shadow-sm"><div class="h-1 w-5 rounded bg-slate-200"></div><div class="mt-1 h-2.5 w-4 rounded bg-teal-500"></div></div>
+                <div class="rounded bg-white p-1.5 shadow-sm"><div class="h-1 w-5 rounded bg-slate-200"></div><div class="mt-1 h-2.5 w-4 rounded bg-navy-700"></div></div>
+                <div class="rounded bg-white p-1.5 shadow-sm"><div class="h-1 w-5 rounded bg-slate-200"></div><div class="mt-1 h-2.5 w-4 rounded bg-flame-500"></div></div>
+              </div>
+              <div class="mt-1.5 flex items-end gap-1 rounded bg-white p-2 shadow-sm" style="height:58px">
+                <div class="w-full rounded-sm bg-teal-500" style="height:35%"></div>
+                <div class="w-full rounded-sm bg-teal-500" style="height:55%"></div>
+                <div class="w-full rounded-sm bg-teal-500" style="height:42%"></div>
+                <div class="w-full rounded-sm bg-teal-500" style="height:70%"></div>
+                <div class="w-full rounded-sm bg-teal-500" style="height:58%"></div>
+                <div class="w-full rounded-sm bg-teal-500" style="height:88%"></div>
+                <div class="w-full rounded-sm bg-teal-300" style="height:66%"></div>
+              </div>
+              <div class="mt-1.5 space-y-1 rounded bg-white p-1.5 shadow-sm"><div class="h-1 rounded bg-slate-100"></div><div class="h-1 rounded bg-slate-100"></div><div class="h-1 w-2/3 rounded bg-slate-100"></div></div>
+            </div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-navy-950/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-200">02 · Panel</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Dashboard administración</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">KPIs, agenda del día, stock crítico y solicitudes.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-navy">ADMIN</span><span class="badge badge-slate">Métricas</span></div>
+        </div>
+      </a>
+
+      <!-- 03 Dashboard tutor -->
+      <a href="screens/03-dashboard-tutor.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-teal-50 via-white to-rose-50 p-4">
+          <div class="rounded-xl bg-teal-500 p-2.5 text-white shadow-sm">
+            <div class="flex items-center gap-2">
+              <span class="grid h-7 w-7 place-items-center rounded-lg bg-white/15 text-[14px]">🐶</span>
+              <div class="flex-1"><div class="h-1.5 w-20 rounded bg-white/80"></div><div class="mt-1 h-1 w-14 rounded bg-white/40"></div></div>
+              <div class="rounded-full bg-white/20 px-2 py-0.5 text-[7px] font-bold">09:00</div>
+            </div>
+          </div>
+          <div class="mt-2 grid grid-cols-2 gap-1.5">
+            <div class="rounded-lg border border-slate-100 bg-white p-2"><div class="flex items-center gap-1"><span class="text-[12px]">🐶</span><div class="h-1 w-8 rounded bg-slate-300"></div></div><div class="mt-1 h-1 w-12 rounded bg-slate-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-2"><div class="flex items-center gap-1"><span class="text-[12px]">🐱</span><div class="h-1 w-8 rounded bg-slate-300"></div></div><div class="mt-1 h-1 w-12 rounded bg-slate-100"></div></div>
+          </div>
+          <div class="mt-1.5 flex gap-1"><div class="h-1.5 w-12 rounded-full bg-emerald-200"></div><div class="h-1.5 w-10 rounded-full bg-slate-100"></div><div class="h-1.5 w-8 rounded-full bg-slate-100"></div></div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-700">03 · Tutor</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Mi panel · tutora</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Vista personal de mascotas, citas, vacunas y adopción.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-purple">TUTOR</span><span class="badge badge-slate">Personalizado</span></div>
+        </div>
+      </a>
+
+      <!-- 04 Mascotas -->
+      <a href="screens/04-mascotas.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-slate-50 to-teal-50 p-4">
+          <div class="grid grid-cols-3 gap-1.5">
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="text-[14px]">🐶</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-emerald-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="text-[14px]">🐱</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-emerald-100"></div></div>
+            <div class="rounded-lg border border-purple-100 bg-white p-1.5"><div class="text-[14px]">🐕</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-purple-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="text-[14px]">🐕</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-emerald-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="text-[14px]">🦜</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-emerald-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="text-[14px]">🐰</div><div class="mt-1 h-1 w-7 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div><div class="mt-1.5 h-2 w-8 rounded-full bg-emerald-100"></div></div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-700">04 · Gestión</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Mascotas</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">11 fichas con especie, peso, tutor y estado.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Directorio</span><span class="badge badge-slate">Filtros</span></div>
+        </div>
+      </a>
+
+      <!-- 05 Citas -->
+      <a href="screens/05-citas.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-white to-navy-50 p-4">
+          <div class="flex items-center justify-between"><div class="h-1.5 w-16 rounded bg-navy-900/70"></div><div class="rounded-full bg-teal-500 px-2 py-0.5 text-[7px] font-bold text-white">+ Nueva cita</div></div>
+          <div class="mt-2 space-y-1">
+            <div class="flex items-center gap-2 rounded-lg border border-slate-100 bg-white p-1.5"><span class="text-[8px] font-bold text-navy-900">09:00</span><span class="text-[12px]">🐶</span><div class="flex-1"><div class="h-1 w-20 rounded bg-slate-300"></div><div class="mt-1 h-1 w-12 rounded bg-slate-100"></div></div><span class="h-2 w-8 rounded-full bg-emerald-100"></span></div>
+            <div class="flex items-center gap-2 rounded-lg border border-slate-100 bg-white p-1.5"><span class="text-[8px] font-bold text-navy-900">10:30</span><span class="text-[12px]">🐕</span><div class="flex-1"><div class="h-1 w-24 rounded bg-slate-300"></div><div class="mt-1 h-1 w-12 rounded bg-slate-100"></div></div><span class="h-2 w-8 rounded-full bg-amber-100"></span></div>
+            <div class="flex items-center gap-2 rounded-lg border border-slate-100 bg-white p-1.5"><span class="text-[8px] font-bold text-navy-900">12:00</span><span class="text-[12px]">🐱</span><div class="flex-1"><div class="h-1 w-16 rounded bg-slate-300"></div><div class="mt-1 h-1 w-12 rounded bg-slate-100"></div></div><span class="h-2 w-8 rounded-full bg-emerald-100"></span></div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-navy-700">05 · Gestión</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Citas</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Agenda del día, estados, veterinarios y próximas citas.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Agenda</span><span class="badge badge-slate">Estados</span></div>
+        </div>
+      </a>
+
+      <!-- 06 Calendario -->
+      <a href="screens/06-calendario.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-slate-50 to-teal-50 p-4">
+          <div class="grid grid-cols-7 gap-1">
+            <div class="text-center text-[6px] font-bold text-slate-400">L</div><div class="text-center text-[6px] font-bold text-slate-400">M</div><div class="text-center text-[6px] font-bold text-slate-400">M</div><div class="text-center text-[6px] font-bold text-slate-400">J</div><div class="text-center text-[6px] font-bold text-slate-400">V</div><div class="text-center text-[6px] font-bold text-slate-400">S</div><div class="text-center text-[6px] font-bold text-slate-400">D</div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div><div class="mt-0.5 h-1 rounded bg-teal-200"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div><div class="mt-0.5 h-1 rounded bg-navy-200"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+            <div class="h-7 rounded bg-teal-50 p-0.5 ring-1 ring-teal-300"><div class="grid h-2 w-2 place-items-center rounded-full bg-teal-500 text-[5px] text-white">23</div><div class="mt-0.5 h-1 rounded bg-teal-300"></div><div class="mt-0.5 h-1 rounded bg-navy-200"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div><div class="mt-0.5 h-1 rounded bg-teal-200"></div></div>
+            <div class="h-7 rounded bg-white/70 p-0.5"><div class="h-1 w-1 rounded-full bg-slate-300"></div></div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-navy-700">06 · Gestión</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Calendario</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Vista mensual con eventos, detalle del día y resumen.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Noviembre 2026</span><span class="badge badge-slate">Mensual</span></div>
+        </div>
+      </a>
+
+      <!-- 07 Historial -->
+      <a href="screens/07-historial.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-teal-50 to-white p-4">
+          <div class="flex items-center gap-2 rounded-lg bg-white p-2 shadow-sm">
+            <span class="text-[16px]">🐶</span>
+            <div class="flex-1"><div class="h-1.5 w-12 rounded bg-navy-900/80"></div><div class="mt-1 h-1 w-20 rounded bg-slate-200"></div></div>
+            <span class="rounded-full bg-emerald-50 px-1.5 py-0.5 text-[6px] font-bold text-emerald-700">Activa</span>
+          </div>
+          <div class="relative mt-3 pl-4">
+            <div class="absolute bottom-1 left-1 top-1 w-px bg-teal-100"></div>
+            <div class="mb-1.5 rounded bg-white p-1.5 shadow-sm"><div class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span><div class="h-1 w-20 rounded bg-slate-300"></div></div><div class="mt-1 ml-3 h-1 w-28 rounded bg-slate-100"></div></div>
+            <div class="mb-1.5 rounded bg-white p-1.5 shadow-sm"><div class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span><div class="h-1 w-24 rounded bg-slate-300"></div></div><div class="mt-1 ml-3 h-1 w-20 rounded bg-slate-100"></div></div>
+            <div class="rounded bg-white p-1.5 shadow-sm"><div class="flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-navy-400"></span><div class="h-1 w-16 rounded bg-slate-300"></div></div></div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-700">07 · Clínica</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Historial clínico</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Consultas, vacunas, evolución de peso y adjuntos.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Historia</span><span class="badge badge-slate">Vacunas</span></div>
+        </div>
+      </a>
+
+      <!-- 08 Adopciones -->
+      <a href="screens/08-adopciones.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-purple-50 via-white to-teal-50 p-4">
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="rounded-lg border border-purple-100 bg-white p-1.5"><div class="flex items-center justify-between"><span class="text-[16px]">🐕</span><span class="rounded-full bg-purple-100 px-1 py-0.5 text-[5px] font-bold text-purple-700">En proceso</span></div><div class="mt-1 h-1 w-14 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div></div>
+            <div class="rounded-lg border border-slate-100 bg-white p-1.5"><div class="flex items-center justify-between"><span class="text-[16px]">🐱</span><span class="rounded-full bg-emerald-100 px-1 py-0.5 text-[5px] font-bold text-emerald-700">Disponible</span></div><div class="mt-1 h-1 w-14 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div></div>
+            <div class="col-span-2 flex items-center gap-2 rounded-lg bg-white p-1.5 shadow-sm"><div class="h-5 w-5 rounded-full bg-rose-100 text-center text-[10px] leading-5">LM</div><div class="flex-1"><div class="h-1 w-16 rounded bg-slate-300"></div><div class="mt-1 h-1 w-24 rounded bg-slate-100"></div></div><span class="rounded-full bg-teal-500 px-1.5 py-0.5 text-[5px] font-bold text-white">Aprobar</span></div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-purple-700">08 · Comunidad</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Adopciones</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Publicaciones, solicitudes y checklist de adopción.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-purple">Comunidad</span><span class="badge badge-slate">3 mascotas</span></div>
+        </div>
+      </a>
+
+      <!-- 09 Consejos -->
+      <a href="screens/09-consejos.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-teal-800 p-4">
+          <div class="hero-grid absolute inset-0"></div>
+          <div class="relative mx-auto mt-1 max-w-[80%]">
+            <div class="h-1.5 w-24 rounded bg-white/80"></div>
+            <div class="mt-1 h-1 w-32 rounded bg-white/30"></div>
+            <div class="mt-2 h-5 rounded-md bg-white/95"></div>
+            <div class="mt-2 grid grid-cols-3 gap-1">
+              <div class="rounded bg-white/90 p-1.5"><div class="h-2 w-2 rounded bg-teal-500"></div><div class="mt-1 h-1 w-8 rounded bg-slate-300"></div><div class="mt-1 h-1 w-6 rounded bg-slate-100"></div></div>
+              <div class="rounded bg-white/90 p-1.5"><div class="h-2 w-2 rounded bg-flame-500"></div><div class="mt-1 h-1 w-8 rounded bg-slate-300"></div><div class="mt-1 h-1 w-6 rounded bg-slate-100"></div></div>
+              <div class="rounded bg-white/90 p-1.5"><div class="h-2 w-2 rounded bg-rose-500"></div><div class="mt-1 h-1 w-8 rounded bg-slate-300"></div><div class="mt-1 h-1 w-6 rounded bg-slate-100"></div></div>
+            </div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-200">09 · Comunidad</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Consejos de cuidado</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Biblioteca por especie, urgencias y checklist.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">28 consejos</span><span class="badge badge-slate">5 especies</span></div>
+        </div>
+      </a>
+
+      <!-- 10 Mensajes -->
+      <a href="screens/10-mensajes.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-slate-50 to-teal-50 p-4">
+          <div class="grid h-full grid-cols-3 gap-1.5">
+            <div class="space-y-1 rounded-lg bg-white p-1.5 shadow-sm">
+              <div class="h-1 w-10 rounded bg-slate-300"></div>
+              <div class="rounded bg-teal-50 p-1"><div class="h-1 w-8 rounded bg-teal-300"></div></div>
+              <div class="rounded bg-rose-50 p-1"><div class="h-1 w-8 rounded bg-rose-300"></div></div>
+              <div class="rounded bg-slate-50 p-1"><div class="h-1 w-8 rounded bg-slate-200"></div></div>
+            </div>
+            <div class="col-span-2 rounded-lg bg-white p-1.5 shadow-sm">
+              <div class="flex items-center gap-1"><div class="h-3 w-3 rounded-full bg-teal-100"></div><div class="h-1 w-12 rounded bg-slate-300"></div></div>
+              <div class="mt-1.5 space-y-1">
+                <div class="h-3 w-3/4 rounded-lg rounded-tl-sm bg-slate-100"></div>
+                <div class="ml-auto h-3 w-2/3 rounded-lg rounded-tr-sm bg-teal-500"></div>
+                <div class="h-3 w-4/5 rounded-lg rounded-tl-sm bg-slate-100"></div>
+                <div class="ml-auto flex h-3 w-1/2 items-center gap-0.5 rounded-lg rounded-tr-sm bg-teal-500 px-1"><span class="h-1 w-1 rounded-full bg-white/70"></span><span class="h-2 w-1 rounded-full bg-white/70"></span><span class="h-1 w-1 rounded-full bg-white/70"></span></div>
+              </div>
+            </div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-teal-700">10 · Comunidad</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Mensajes</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Chat tutor ↔ veterinario, audios, llamadas y emergencias.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-teal">Chat</span><span class="badge badge-rose">Emergencias</span></div>
+        </div>
+      </a>
+
+      <!-- 11 Inventario -->
+      <a href="screens/11-inventario.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-white to-rose-50 p-4">
+          <div class="flex items-center justify-between">
+            <div class="h-1.5 w-16 rounded bg-navy-900/70"></div>
+            <div class="rounded-full bg-rose-100 px-2 py-0.5 text-[6px] font-bold text-rose-700">6 alertas</div>
+          </div>
+          <div class="mt-2 overflow-hidden rounded-lg border border-slate-100 bg-white">
+            <div class="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-2 py-1"><div class="h-1 w-20 rounded bg-slate-300"></div><div class="ml-auto h-1 w-8 rounded bg-slate-200"></div></div>
+            <div class="space-y-1 p-1.5">
+              <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded bg-rose-200"></span><div class="h-1 w-16 rounded bg-slate-300"></div><div class="ml-auto h-1.5 w-8 rounded-full bg-rose-400"></div><span class="w-0.5"></span></div>
+              <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded bg-flame-200"></span><div class="h-1 w-20 rounded bg-slate-300"></div><div class="ml-auto h-1.5 w-8 rounded-full bg-amber-400"></div></div>
+              <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded bg-teal-200"></span><div class="h-1 w-14 rounded bg-slate-300"></div><div class="ml-auto h-1.5 w-8 rounded-full bg-teal-400"></div></div>
+              <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded bg-teal-200"></span><div class="h-1 w-18 rounded bg-slate-300"></div><div class="ml-auto h-1.5 w-8 rounded-full bg-teal-400"></div></div>
+            </div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-rose-700">11 · Operaciones</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Inventario</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Stock, mínimos, vencimientos y movimientos.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-rose">6 bajo mínimo</span><span class="badge badge-slate">12 SKU</span></div>
+        </div>
+      </a>
+
+      <!-- 12 Usuarios -->
+      <a href="screens/12-usuarios.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-navy-50 via-white to-teal-50 p-4">
+          <div class="rounded-lg border border-slate-100 bg-white p-2 shadow-sm">
+            <div class="flex items-center gap-1.5"><div class="h-4 w-4 rounded-full bg-navy-100"></div><div class="flex-1"><div class="h-1 w-14 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div></div><span class="rounded-full bg-navy-50 px-1.5 py-0.5 text-[5px] font-bold text-navy-700">ADMIN</span></div>
+            <div class="mt-1.5 flex items-center gap-1.5"><div class="h-4 w-4 rounded-full bg-teal-100"></div><div class="flex-1"><div class="h-1 w-16 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div></div><span class="rounded-full bg-teal-50 px-1.5 py-0.5 text-[5px] font-bold text-teal-700">VET</span></div>
+            <div class="mt-1.5 flex items-center gap-1.5"><div class="h-4 w-4 rounded-full bg-rose-100"></div><div class="flex-1"><div class="h-1 w-14 rounded bg-slate-300"></div><div class="mt-1 h-1 w-10 rounded bg-slate-100"></div></div><span class="rounded-full bg-rose-50 px-1.5 py-0.5 text-[5px] font-bold text-rose-700">TUTOR</span></div>
+          </div>
+          <div class="mt-2 flex gap-1"><div class="h-2 flex-1 rounded-full bg-teal-100"></div><div class="h-2 flex-1 rounded-full bg-navy-100"></div><div class="h-2 flex-1 rounded-full bg-amber-100"></div><div class="h-2 flex-1 rounded-full bg-rose-100"></div></div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-navy-700">12 · Administración</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Usuarios y roles</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">5 cuentas, permisos por rol e invitaciones.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-navy">Solo ADMIN</span><span class="badge badge-slate">Permisos</span></div>
+        </div>
+      </a>
+
+      <!-- 13 Tutores -->
+      <a href="screens/13-tutores.html" class="card card-hover group overflow-hidden">
+        <div class="relative h-40 overflow-hidden bg-gradient-to-br from-rose-50 via-white to-navy-50 p-4">
+          <div class="flex gap-2">
+            <div class="flex-1 overflow-hidden rounded-lg border border-slate-100 bg-white shadow-sm">
+              <div class="flex items-center gap-1.5 border-b border-slate-100 p-1.5"><div class="h-4 w-4 rounded-full bg-rose-100"></div><div class="flex-1"><div class="h-1 w-12 rounded bg-slate-300"></div><div class="mt-1 h-1 w-8 rounded bg-slate-100"></div></div></div>
+              <div class="flex items-center gap-1.5 border-b border-slate-100 p-1.5"><div class="h-4 w-4 rounded-full bg-navy-100"></div><div class="flex-1"><div class="h-1 w-14 rounded bg-slate-300"></div><div class="mt-1 h-1 w-8 rounded bg-slate-100"></div></div></div>
+              <div class="flex items-center gap-1.5 p-1.5"><div class="h-4 w-4 rounded-full bg-amber-100"></div><div class="flex-1"><div class="h-1 w-10 rounded bg-slate-300"></div><div class="mt-1 h-1 w-8 rounded bg-slate-100"></div></div></div>
+            </div>
+            <div class="w-20 rounded-lg bg-navy-950 p-1.5">
+              <div class="mx-auto h-6 w-6 rounded-full bg-white/15"></div>
+              <div class="mx-auto mt-1 h-1 w-12 rounded bg-white/60"></div>
+              <div class="mx-auto mt-1 h-1 w-8 rounded bg-white/20"></div>
+              <div class="mt-2 flex gap-0.5"><span class="text-[8px]">🐶</span><span class="text-[8px]">🐱</span></div>
+            </div>
+          </div>
+          <span class="absolute right-3 top-3 rounded-full bg-white/80 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-rose-700">13 · Gestión</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between"><h3 class="text-[14px] font-bold text-navy-950">Tutores</h3><span class="material-symbols-rounded text-slate-300 transition group-hover:text-teal-500">arrow_forward</span></div>
+          <p class="mt-1 text-[11px] leading-4 text-slate-500">Directorio, contacto, mascotas y ficha del tutor.</p>
+          <div class="mt-2.5 flex gap-1.5"><span class="badge badge-rose">6 tutores</span><span class="badge badge-slate">Ficha</span></div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Cómo usar en Stitch -->
+  <section id="stitch" class="border-y border-slate-200 bg-white">
+    <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
+      <div class="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
+        <div>
+          <p class="eyebrow">Google Stitch</p>
+          <h2 class="mt-1 text-[28px] font-extrabold tracking-tight text-navy-950">De esta carpeta a Stitch en 3 pasos</h2>
+          <p class="mt-2 max-w-lg text-[12.5px] leading-5 text-slate-500">
+            Stitch genera interfaces a partir de prompts. En <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-navy-800">prompts/</code> tienes el brief global y un prompt por pantalla, con el contenido y las medidas exactas.
+          </p>
+          <div class="mt-6 space-y-4">
+            <div class="flex gap-3">
+              <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-navy-950 text-[12px] font-bold text-white">1</span>
+              <div><p class="text-[13px] font-bold text-navy-950">Pega el prompt global</p><p class="text-[11px] leading-5 text-slate-500">Abre <a href="prompts/00-global.md" class="link">prompts/00-global.md</a> y úsalo como contexto del proyecto en <span class="font-semibold">stitch.withgoogle.com</span>.</p></div>
+            </div>
+            <div class="flex gap-3">
+              <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-navy-950 text-[12px] font-bold text-white">2</span>
+              <div><p class="text-[13px] font-bold text-navy-950">Genera pantalla por pantalla</p><p class="text-[11px] leading-5 text-slate-500">Cada archivo de <a href="prompts/01-login.md" class="link">prompts/</a> describe una pantalla. Genera, compara y ajusta el tema con la paleta SICA.</p></div>
+            </div>
+            <div class="flex gap-3">
+              <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-navy-950 text-[12px] font-bold text-white">3</span>
+              <div><p class="text-[13px] font-bold text-navy-950">Usa el HTML como referencia</p><p class="text-[11px] leading-5 text-slate-500">Las pantallas de <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[10.5px] font-semibold text-navy-800">screens/</code> son el resultado esperado. Abre una y pide a Stitch que la replique o itere.</p></div>
+            </div>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a href="prompts/00-global.md" class="btn btn-primary btn-sm"><span class="material-symbols-rounded">content_copy</span> Copiar brief global</a>
+            <a href="DESIGN.md" class="btn btn-outline btn-sm"><span class="material-symbols-rounded">palette</span> Ver design system</a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-950 p-1.5 shadow-float">
+          <div class="flex items-center gap-1.5 px-2 py-1.5">
+            <span class="h-2 w-2 rounded-full bg-rose-400"></span>
+            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-2 text-[9px] font-semibold text-slate-400">prompts/00-global.md</span>
+          </div>
+          <pre class="scroll-thin max-h-[330px] overflow-auto rounded-lg bg-[#0b1220] p-4 text-[10.5px] leading-5 text-slate-300"><code>Design a complete veterinary clinic + pet
+adoption web app called SICA.
+
+STYLE
+- Clean, trustworthy, modern healthcare UI
+- Inter typography, rounded-2xl cards, soft shadows
+- Palette: navy #122842 · teal #22A3A4
+  orange #F28C28 · green #3F9A39
+- Sidebar navigation, light background #F5F7FB
+- Desktop-first, responsive down to mobile
+
+USERS
+Admin · Veterinarian · Reception · Pet owner
+
+CORE SCREENS
+Login · Dashboard · Pets · Owners · Appointments
+Calendar · Clinical history · Adoptions
+Care tips · Messages · Inventory · Users
+
+LANGUAGE
+Spanish (Peru). Currency S/.</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design system -->
+  <section id="sistema" class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">Lenguaje visual</p>
+        <h2 class="text-[28px] font-extrabold tracking-tight text-navy-950">Design system SICA</h2>
+        <p class="mt-1 text-[12.5px] text-slate-500">Los tokens y componentes que comparten las 13 pantallas.</p>
+      </div>
+      <a href="DESIGN.md" class="btn btn-outline btn-sm"><span class="material-symbols-rounded">description</span> Documentación completa</a>
+    </div>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-12">
+      <div class="card card-pad lg:col-span-7">
+        <h3 class="section-title">Paleta</h3>
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div><div class="h-16 rounded-xl bg-navy-950"></div><p class="mt-1.5 text-[11px] font-bold text-navy-950">Navy 950</p><p class="text-[9px] font-mono text-slate-400">#122842</p></div>
+          <div><div class="h-16 rounded-xl bg-teal-500"></div><p class="mt-1.5 text-[11px] font-bold text-navy-950">Teal 500</p><p class="text-[9px] font-mono text-slate-400">#22A3A4</p></div>
+          <div><div class="h-16 rounded-xl bg-flame-500"></div><p class="mt-1.5 text-[11px] font-bold text-navy-950">Flame 500</p><p class="text-[9px] font-mono text-slate-400">#F28C28</p></div>
+          <div><div class="h-16 rounded-xl bg-leaf-500"></div><p class="mt-1.5 text-[11px] font-bold text-navy-950">Leaf 500</p><p class="text-[9px] font-mono text-slate-400">#3F9A39</p></div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <span class="rounded-full bg-slate-50 px-2.5 py-1 text-[10px] font-semibold text-slate-500 ring-1 ring-inset ring-slate-200">Fondo #F5F7FB</span>
+          <span class="rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-500 ring-1 ring-inset ring-slate-200">Card #FFFFFF</span>
+          <span class="rounded-full bg-navy-50 px-2.5 py-1 text-[10px] font-semibold text-navy-700 ring-1 ring-inset ring-navy-100">Borde #E7ECF3</span>
+          <span class="rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-semibold text-white">Texto #1E293B</span>
+        </div>
+      </div>
+
+      <div class="card card-pad lg:col-span-5">
+        <h3 class="section-title">Tipografía</h3>
+        <p class="mt-1 text-[10.5px] text-slate-400">Inter · 400 / 500 / 600 / 700 / 800</p>
+        <div class="mt-3 space-y-1.5">
+          <p class="text-[24px] font-extrabold leading-none text-navy-950">Cuidado animal</p>
+          <p class="text-[15px] font-bold text-navy-900">Título de sección</p>
+          <p class="text-[12.5px] font-semibold text-slate-700">Etiqueta de componente</p>
+          <p class="text-[11.5px] leading-5 text-slate-500">Texto de apoyo para descripciones, notas clínicas y mensajes del sistema.</p>
+        </div>
+      </div>
+
+      <div class="card card-pad lg:col-span-8">
+        <h3 class="section-title">Componentes</h3>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button class="btn btn-primary"><span class="material-symbols-rounded">add</span> Primario</button>
+          <button class="btn btn-dark">Secundario</button>
+          <button class="btn btn-outline">Outline</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn btn-danger"><span class="material-symbols-rounded">emergency</span> Emergencia</button>
+          <button class="btn btn-primary btn-sm">Pequeño</button>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="badge badge-teal"><span class="dot"></span>Confirmada</span>
+          <span class="badge badge-amber"><span class="dot"></span>Pendiente</span>
+          <span class="badge badge-rose"><span class="dot"></span>Cancelada</span>
+          <span class="badge badge-emerald">Activa</span>
+          <span class="badge badge-purple">En adopción</span>
+          <span class="badge badge-navy">Vacunación</span>
+          <span class="badge badge-slate">Adoptado</span>
+        </div>
+        <div class="mt-4 grid gap-2 sm:grid-cols-2">
+          <div><label class="field-label">Campo de texto</label><input class="input" placeholder="Buscar mascota…" /></div>
+          <div><label class="field-label">Selector</label><select class="select"><option>Todos los estados</option></select></div>
+        </div>
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div class="card !rounded-xl p-3"><div class="flex items-center gap-2"><div class="avatar avatar-sm avatar-teal">MF</div><div><p class="text-[10px] font-bold text-navy-950">María</p><p class="text-[8.5px] text-slate-400">Tutora</p></div></div></div>
+          <div class="card !rounded-xl p-3"><div class="flex items-center gap-2"><span class="pet-face soft-teal h-8 w-8 !text-[16px]">🐶</span><div><p class="text-[10px] font-bold text-navy-950">Luna</p><p class="text-[8.5px] text-slate-400">3 años</p></div></div></div>
+          <div class="card !rounded-xl p-3"><div class="progress"><span style="width:72%"></span></div><p class="mt-1 text-[8.5px] text-slate-400">Stock 72%</p></div>
+          <div class="card !rounded-xl p-3"><div class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-emerald-500"></span><p class="text-[9px] font-semibold text-slate-600">En línea</p></div><p class="mt-1 text-[8.5px] text-slate-400">Dr. Mendoza</p></div>
+        </div>
+      </div>
+
+      <div class="card card-pad lg:col-span-4">
+        <h3 class="section-title">Reglas rápidas</h3>
+        <ul class="mt-3 space-y-2.5 text-[11px] text-slate-600">
+          <li class="flex gap-2"><span class="material-symbols-rounded text-teal-600" style="font-size:16px">check_circle</span> Cards de 16 px de radio y sombra suave.</li>
+          <li class="flex gap-2"><span class="material-symbols-rounded text-teal-600" style="font-size:16px">check_circle</span> Sidebar navy 280 px con ítem activo en teal.</li>
+          <li class="flex gap-2"><span class="material-symbols-rounded text-teal-600" style="font-size:16px">check_circle</span> Estados siempre con color + texto, nunca solo color.</li>
+          <li class="flex gap-2"><span class="material-symbols-rounded text-teal-600" style="font-size:16px">check_circle</span> Iconografía Material Symbols Rounded.</li>
+          <li class="flex gap-2"><span class="material-symbols-rounded text-teal-600" style="font-size:16px">check_circle</span> Contenido en español, fechas es-PE y moneda S/.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datos -->
+  <section id="datos" class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+        <div>
+          <p class="eyebrow">Datos de demostración</p>
+          <h2 class="mt-1 text-[28px] font-extrabold tracking-tight text-navy-950">Todo el contenido ya está poblado</h2>
+          <p class="mt-2 max-w-lg text-[12.5px] leading-5 text-slate-500">
+            Las pantallas usan los mismos datos del seed de SICA: 11 mascotas, 6 tutores, 14 citas, historial clínico, vacunas, adopciones, mensajería e inventario. También están en <a href="data/demo-data.json" class="link">data/demo-data.json</a>.
+          </p>
+          <div class="mt-5 overflow-hidden rounded-xl border border-slate-200">
+            <table class="table-sica">
+              <thead><tr><th>Rol</th><th>Correo</th><th>Contraseña</th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge badge-navy">Administrador</span></td><td class="font-mono text-[11px]">admin@sica.com</td><td class="font-mono text-[11px]">admin123</td></tr>
+                <tr><td><span class="badge badge-teal">Veterinario</span></td><td class="font-mono text-[11px]">vet@sica.com</td><td class="font-mono text-[11px]">vet123</td></tr>
+                <tr><td><span class="badge badge-amber">Recepción</span></td><td class="font-mono text-[11px]">recepcion@sica.com</td><td class="font-mono text-[11px]">recepcion123</td></tr>
+                <tr><td><span class="badge badge-purple">Tutor</span></td><td class="font-mono text-[11px]">tutor@sica.com</td><td class="font-mono text-[11px]">tutor123</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-teal-50 text-teal-600"><span class="material-symbols-rounded">pets</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">11</p>
+            <p class="text-[10.5px] text-slate-400">Mascotas</p>
+          </div>
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-navy-50 text-navy-700"><span class="material-symbols-rounded">person</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">6</p>
+            <p class="text-[10.5px] text-slate-400">Tutores</p>
+          </div>
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-flame-50 text-flame-600"><span class="material-symbols-rounded">calendar_month</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">14</p>
+            <p class="text-[10.5px] text-slate-400">Citas</p>
+          </div>
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-purple-50 text-purple-600"><span class="material-symbols-rounded">volunteer_activism</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">4</p>
+            <p class="text-[10.5px] text-slate-400">Adopciones</p>
+          </div>
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-rose-50 text-rose-600"><span class="material-symbols-rounded">inventory_2</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">12</p>
+            <p class="text-[10.5px] text-slate-400">Productos</p>
+          </div>
+          <div class="card card-pad !p-4">
+            <span class="icon-tile bg-emerald-50 text-emerald-600"><span class="material-symbols-rounded">menu_book</span></span>
+            <p class="mt-3 text-[22px] font-extrabold text-navy-950">28</p>
+            <p class="text-[10.5px] text-slate-400">Consejos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 py-10">
+    <div class="mx-auto flex max-w-[1280px] flex-col items-center gap-5 px-5 text-center sm:px-8">
+      <div class="flex items-center gap-3">
+        <div class="brand-mark"><span class="material-symbols-rounded fill" style="font-size:22px">pets</span><span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span></div>
+        <div class="text-left"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></div>
+      </div>
+      <p class="max-w-md text-[11px] leading-5 text-navy-300">Stitch UI kit de demostración. No modifica la aplicación React/Express original: es una copia de diseño independiente dentro de <code class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-teal-200">/stitch</code>.</p>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[10.5px] font-semibold text-navy-200">
+        <a href="README.md" class="hover:text-white">README</a>
+        <a href="DESIGN.md" class="hover:text-white">Design system</a>
+        <a href="prompts/00-global.md" class="hover:text-white">Prompts</a>
+        <a href="data/demo-data.json" class="hover:text-white">Datos demo</a>
+        <a href="screens/01-login.html" class="hover:text-white">Login</a>
+      </div>
+      <p class="text-[9px] text-navy-400">© 2026 SICA · Diseño de referencia · Noviembre 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

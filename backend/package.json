@@ -1,0 +1,30 @@
+{
+  "name": "sica-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de SICA - Sistema Integrado de Cuidados Animales",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:setup": "node scripts/ensure-env.js && prisma db push && node prisma/seed.js",
+    "db:deploy": "node scripts/ensure-env.js && node scripts/prepare-deploy-schema.js && prisma db push --schema prisma/schema.deploy.prisma && prisma generate --schema prisma/schema.deploy.prisma",
+    "db:bootstrap": "node scripts/seed-if-empty.js",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}

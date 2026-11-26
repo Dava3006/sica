@@ -1,0 +1,9 @@
+{
+  "appId": "com.sica.app",
+  "appName": "SICA",
+  "webDir": "dist",
+  "backgroundColor": "#0f172a",
+  "android": {
+    "allowMixedContent": false
+  }
+}

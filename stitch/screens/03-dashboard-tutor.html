@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Mi panel · María Fernández</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0">
+        <p class="brand-title">SICA</p>
+        <p class="brand-sub">Cuidados Animales</p>
+      </a>
+    </div>
+
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Mi espacio</p>
+      <div class="space-y-0.5">
+        <a class="nav-item active" href="03-dashboard-tutor.html">
+          <span class="material-symbols-rounded">dashboard</span> Mi panel
+          <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+        </a>
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mis mascotas</a>
+        <a class="nav-item" href="10-mensajes.html">
+          <span class="material-symbols-rounded">chat</span> Mensajes
+          <span class="nav-badge">2</span>
+        </a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Mis citas</a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial de mis mascotas</a>
+      </div>
+
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+    </nav>
+
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-rose">MF</div>
+        <div class="min-w-0 flex-1">
+          <p class="truncate text-[13px] font-semibold text-white">María Fernández</p>
+          <p class="text-[10.5px] text-navy-300">Tutora</p>
+        </div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white">
+          <span class="material-symbols-rounded" style="font-size:18px">logout</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong>
+        <span class="material-symbols-rounded">chevron_right</span>
+        <span>Mi panel</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span>
+          Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones">
+          <span class="material-symbols-rounded">notifications</span>
+          <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+        </button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block">
+            <p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">María Fernández</p>
+            <p class="text-[9.5px] font-medium text-slate-400">Tutora</p>
+          </div>
+          <div class="avatar avatar-sm avatar-rose">MF</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Mi espacio</p>
+          <h1 class="page-title">Hola, María</h1>
+          <p class="page-sub">Este es el resumen de Luna y Milo para hoy.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="04-mascotas.html" class="btn btn-outline"><span class="material-symbols-rounded">add</span> Agregar mascota</a>
+          <a href="05-citas.html" class="btn btn-primary"><span class="material-symbols-rounded">calendar_add_on</span> Solicitar cita</a>
+        </div>
+      </div>
+
+      <!-- Próxima cita destacada -->
+      <section class="gradient-panel relative mt-6 overflow-hidden rounded-2xl p-5 shadow-float sm:p-6 fade-up delay-1">
+        <div class="hero-grid absolute inset-0"></div>
+        <span class="material-symbols-rounded absolute -right-6 -top-6 text-white/5" style="font-size:190px">pets</span>
+        <div class="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-4">
+            <div class="grid h-16 w-16 flex-none place-items-center rounded-2xl border border-white/15 bg-white/10 text-[32px] backdrop-blur">🐶</div>
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-teal-200 ring-1 ring-inset ring-teal-300/30">
+                <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span> Próxima cita
+              </span>
+              <h2 class="mt-2 text-[22px] font-extrabold text-white">Luna · Control anual</h2>
+              <p class="mt-1 text-[12px] text-navy-200">Hoy, lunes 23 de noviembre · 09:00 · Dr. Carlos Mendoza</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="mr-2 hidden rounded-xl border border-white/10 bg-white/[0.07] px-4 py-2.5 text-center sm:block">
+              <p class="text-[10px] uppercase tracking-[0.12em] text-navy-200">Faltan</p>
+              <p class="mt-0.5 text-[18px] font-extrabold text-white">2 h 15 min</p>
+            </div>
+            <a href="05-citas.html" class="btn bg-white text-navy-950 hover:bg-teal-50"><span class="material-symbols-rounded">visibility</span> Ver cita</a>
+            <a href="10-mensajes.html" class="btn btn-outline border-white/20 bg-white/10 text-white hover:bg-white/15"><span class="material-symbols-rounded">chat</span> Escribir</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPIs -->
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="card card-pad stat-card fade-up delay-1">
+          <div>
+            <p class="stat-label">Mis mascotas</p>
+            <p class="stat-value mt-2">2</p>
+            <p class="mt-2 text-[10.5px] text-slate-400">Luna y Milo</p>
+          </div>
+          <div class="icon-tile bg-teal-50 text-teal-600"><span class="material-symbols-rounded">pets</span></div>
+        </div>
+        <div class="card card-pad stat-card fade-up delay-1">
+          <div>
+            <p class="stat-label">Citas este mes</p>
+            <p class="stat-value mt-2">3</p>
+            <p class="mt-2 text-[10.5px] text-slate-400"><span class="font-bold text-emerald-600">2 hoy</span> · 1 próxima</p>
+          </div>
+          <div class="icon-tile bg-navy-50 text-navy-700"><span class="material-symbols-rounded">event_available</span></div>
+        </div>
+        <div class="card card-pad stat-card fade-up delay-2">
+          <div>
+            <p class="stat-label">Vacunas al día</p>
+            <p class="stat-value mt-2">2/2</p>
+            <p class="mt-2 text-[10.5px] text-slate-400">Próxima dosis en 65 días</p>
+          </div>
+          <div class="icon-tile bg-leaf-50 text-leaf-600"><span class="material-symbols-rounded">vaccines</span></div>
+        </div>
+        <div class="card card-pad stat-card fade-up delay-2">
+          <div>
+            <p class="stat-label">Solicitudes</p>
+            <p class="stat-value mt-2">1</p>
+            <p class="mt-2 text-[10.5px] text-slate-400"><span class="font-bold text-emerald-600">Aprobada</span> · Mango</p>
+          </div>
+          <div class="icon-tile bg-flame-50 text-flame-600"><span class="material-symbols-rounded">volunteer_activism</span></div>
+        </div>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-12">
+        <!-- Mascotas -->
+        <div class="space-y-5 xl:col-span-8">
+          <section class="card card-pad fade-up">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="section-title">Mis mascotas</h2>
+                <p class="section-sub">Toca una tarjeta para ver la ficha completa</p>
+              </div>
+              <a href="04-mascotas.html" class="link text-[11.5px]">Gestionar</a>
+            </div>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <!-- Luna -->
+              <a href="07-historial.html" class="card card-hover block !rounded-2xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="pet-face soft-teal h-16 w-16 !text-[32px]">🐶</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-[16px] font-bold text-navy-950">Luna</p>
+                        <p class="text-[10.5px] text-slate-500">Labrador Retriever · Hembra</p>
+                      </div>
+                      <span class="badge badge-emerald"><span class="dot"></span>Activa</span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500">
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">cake</span> 3 años</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">monitor_weight</span> 24.5 kg</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">memory</span> 982…789</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                  <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-600"><span class="material-symbols-rounded text-teal-600" style="font-size:15px">event</span> Hoy · 09:00</span>
+                  <span class="badge badge-teal">Control anual</span>
+                </div>
+                <p class="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-flame-600"><span class="material-symbols-rounded" style="font-size:13px">warning</span> Alergia leve a proteína de pollo</p>
+              </a>
+
+              <!-- Milo -->
+              <a href="07-historial.html" class="card card-hover block !rounded-2xl p-4">
+                <div class="flex items-start gap-3">
+                  <span class="pet-face soft-rose h-16 w-16 !text-[32px]">🐱</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-[16px] font-bold text-navy-950">Milo</p>
+                        <p class="text-[10.5px] text-slate-500">Mestizo · Macho</p>
+                      </div>
+                      <span class="badge badge-emerald"><span class="dot"></span>Activo</span>
+                    </div>
+                    <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-slate-500">
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">cake</span> 2 años</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">monitor_weight</span> 4.2 kg</span>
+                      <span class="inline-flex items-center gap-1"><span class="material-symbols-rounded" style="font-size:13px">memory</span> 982…321</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                  <span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-600"><span class="material-symbols-rounded text-teal-600" style="font-size:15px">event</span> Hoy · 12:00</span>
+                  <span class="badge badge-teal">Revisión</span>
+                </div>
+                <p class="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600"><span class="material-symbols-rounded" style="font-size:13px">check_circle</span> Vacuna triple felina aplicada</p>
+              </a>
+            </div>
+          </section>
+
+          <!-- Próximas citas -->
+          <section class="card fade-up">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div>
+                <h2 class="section-title">Próximas citas</h2>
+                <p class="section-sub">Agenda de mis mascotas</p>
+              </div>
+              <a href="05-citas.html" class="link text-[11.5px]">Ver todas</a>
+            </div>
+            <div class="divide-y divide-slate-100">
+              <div class="flex items-center gap-3 px-5 py-3">
+                <div class="w-14 flex-none rounded-lg bg-teal-50 py-1.5 text-center">
+                  <p class="text-[9px] font-bold uppercase tracking-wide text-teal-700">Hoy</p>
+                  <p class="text-[13px] font-extrabold text-teal-800">09:00</p>
+                </div>
+                <span class="pet-face soft-teal h-9 w-9 !rounded-lg !text-[18px]">🐶</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[12px] font-semibold text-slate-800">Luna · Control anual y revisión dental</p>
+                  <p class="text-[10px] text-slate-400">Dr. Carlos Mendoza · Consulta</p>
+                </div>
+                <span class="badge badge-emerald">Confirmada</span>
+              </div>
+              <div class="flex items-center gap-3 px-5 py-3">
+                <div class="w-14 flex-none rounded-lg bg-slate-50 py-1.5 text-center">
+                  <p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Hoy</p>
+                  <p class="text-[13px] font-extrabold text-navy-900">12:00</p>
+                </div>
+                <span class="pet-face soft-rose h-9 w-9 !rounded-lg !text-[18px]">🐱</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[12px] font-semibold text-slate-800">Milo · Revisión por pérdida de apetito</p>
+                  <p class="text-[10px] text-slate-400">Dra. Paola Ríos · Consulta</p>
+                </div>
+                <span class="badge badge-emerald">Confirmada</span>
+              </div>
+              <div class="flex items-center gap-3 px-5 py-3">
+                <div class="w-14 flex-none rounded-lg bg-slate-50 py-1.5 text-center">
+                  <p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">28 nov</p>
+                  <p class="text-[13px] font-extrabold text-navy-900">08:30</p>
+                </div>
+                <span class="pet-face soft-teal h-9 w-9 !rounded-lg !text-[18px]">🐶</span>
+                <div class="min-w-0 flex-1">
+                  <p class="truncate text-[12px] font-semibold text-slate-800">Luna · Limpieza dental programada</p>
+                  <p class="text-[10px] text-slate-400">Dr. Carlos Mendoza · Cirugía</p>
+                </div>
+                <span class="badge badge-amber">Pendiente</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Solicitud de adopción -->
+          <section class="card card-pad fade-up">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="section-title">Mi solicitud de adopción</h2>
+                <p class="section-sub">Seguimiento de Mango</p>
+              </div>
+              <a href="08-adopciones.html" class="link text-[11.5px]">Ver adopciones</a>
+            </div>
+            <div class="mt-4 flex flex-col gap-3 rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 sm:flex-row sm:items-center">
+              <span class="pet-face soft-flame h-14 w-14 !text-[28px]">🐕</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold text-navy-950">Mango ya encontró su hogar</p>
+                <p class="mt-0.5 text-[11px] leading-4 text-slate-500">Golden Retriever · 2 años y medio · Tu solicitud fue aprobada el 18 de noviembre.</p>
+              </div>
+              <span class="badge badge-emerald"><span class="material-symbols-rounded" style="font-size:13px">check_circle</span>Aprobada</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="space-y-5 xl:col-span-4">
+          <section class="card fade-up delay-1">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div class="flex items-center gap-2">
+                <span class="icon-tile h-8 w-8 rounded-lg bg-leaf-50 text-leaf-600"><span class="material-symbols-rounded" style="font-size:17px">vaccines</span></span>
+                <h2 class="text-[13px] font-bold text-navy-950">Vacunas</h2>
+              </div>
+              <span class="badge badge-emerald">Al día</span>
+            </div>
+            <div class="space-y-3 p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11.5px] font-semibold text-slate-700">Luna · Antirrábica</p>
+                  <p class="text-[10px] text-slate-400">Próxima dosis: 27 ene 2027</p>
+                </div>
+                <span class="badge badge-teal">65 días</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11.5px] font-semibold text-slate-700">Milo · Triple felina</p>
+                  <p class="text-[10px] text-slate-400">Aplicada el 11 nov 2026</p>
+                </div>
+                <span class="badge badge-emerald">Aplicada</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11.5px] font-semibold text-slate-700">Luna · Séxtuple canina</p>
+                  <p class="text-[10px] text-slate-400">Próxima dosis: 7 may 2027</p>
+                </div>
+                <span class="badge badge-slate">165 días</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card fade-up delay-2">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4">
+              <div class="flex items-center gap-2">
+                <span class="icon-tile h-8 w-8 rounded-lg bg-teal-50 text-teal-600"><span class="material-symbols-rounded" style="font-size:17px">chat</span></span>
+                <h2 class="text-[13px] font-bold text-navy-950">Mensajes</h2>
+              </div>
+              <a href="10-mensajes.html" class="link text-[11px]">Abrir</a>
+            </div>
+            <div class="p-4">
+              <div class="flex items-start gap-2.5">
+                <div class="avatar avatar-sm avatar-teal">CM</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="text-[11.5px] font-semibold text-slate-800">Dr. Carlos Mendoza</p>
+                    <span class="text-[9px] text-slate-400">08:40</span>
+                  </div>
+                  <p class="mt-1 line-clamp-2 text-[10.5px] leading-4 text-slate-500">“Sí, mantén la misma comida por dos semanas más y evita los premios con colorantes…”</p>
+                </div>
+              </div>
+              <a href="10-mensajes.html" class="btn btn-outline btn-sm mt-3 w-full"><span class="material-symbols-rounded">reply</span> Responder</a>
+            </div>
+          </section>
+
+          <section class="card card-pad fade-up delay-3">
+            <div class="flex items-center gap-2">
+              <span class="icon-tile h-8 w-8 rounded-lg bg-flame-50 text-flame-600"><span class="material-symbols-rounded" style="font-size:17px">lightbulb</span></span>
+              <div>
+                <h2 class="text-[13px] font-bold text-navy-950">Consejo del día</h2>
+                <p class="text-[10px] text-slate-400">Para Luna y Milo</p>
+              </div>
+            </div>
+            <p class="mt-3 text-[12px] font-semibold text-slate-700">Agua limpia y fresca todo el día</p>
+            <p class="mt-1 text-[10.5px] leading-4 text-slate-500">Cambia el agua al menos dos veces al día y lava el bebedero. En gatos, considera una fuente para estimular la hidratación.</p>
+            <a href="09-consejos.html" class="link mt-3 inline-flex items-center gap-1 text-[11px]">Ver más consejos <span class="material-symbols-rounded" style="font-size:14px">arrow_forward</span></a>
+          </section>
+
+          <section class="card card-pad fade-up delay-3">
+            <h2 class="section-title">Tutor</h2>
+            <div class="mt-3 flex items-center gap-3">
+              <div class="avatar avatar-lg avatar-rose">MF</div>
+              <div class="min-w-0">
+                <p class="text-[12.5px] font-bold text-navy-950">María Fernández</p>
+                <p class="text-[10.5px] text-slate-500">tutor@sica.com</p>
+                <p class="text-[10.5px] text-slate-500">+51 987 112 233</p>
+              </div>
+            </div>
+            <div class="mt-3 rounded-xl bg-slate-50 p-3">
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Dirección</p>
+              <p class="mt-0.5 text-[11px] text-slate-600">Av. Los Cedros 245, San Isidro</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="mt-8 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Vista de tutora (María Fernández) · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>

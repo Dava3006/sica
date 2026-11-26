@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SICA · Mensajes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind.config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/stitch.css" />
+</head>
+<body>
+  <aside class="sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col lg:flex">
+    <div class="flex items-center gap-3 px-5 pb-5 pt-6">
+      <div class="brand-mark">
+        <span class="material-symbols-rounded fill" style="font-size:22px">pets</span>
+        <span class="heart"><span class="material-symbols-rounded fill" style="font-size:9px">favorite</span></span>
+      </div>
+      <a href="../index.html" class="min-w-0"><p class="brand-title">SICA</p><p class="brand-sub">Cuidados Animales</p></a>
+    </div>
+    <nav class="nav-scroll flex-1 overflow-y-auto px-3 pb-4">
+      <p class="nav-label">Mi espacio</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="03-dashboard-tutor.html"><span class="material-symbols-rounded">dashboard</span> Mi panel</a>
+        <a class="nav-item" href="04-mascotas.html"><span class="material-symbols-rounded">pets</span> Mis mascotas</a>
+        <a class="nav-item active" href="10-mensajes.html">
+          <span class="material-symbols-rounded">chat</span> Mensajes
+          <span class="nav-badge">2</span>
+          <span class="ml-auto h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+        </a>
+        <a class="nav-item" href="05-citas.html"><span class="material-symbols-rounded">calendar_month</span> Mis citas</a>
+        <a class="nav-item" href="06-calendario.html"><span class="material-symbols-rounded">calendar_view_month</span> Calendario</a>
+        <a class="nav-item" href="07-historial.html"><span class="material-symbols-rounded">stethoscope</span> Historial de mis mascotas</a>
+      </div>
+      <p class="nav-label mt-5">Comunidad</p>
+      <div class="space-y-0.5">
+        <a class="nav-item" href="08-adopciones.html"><span class="material-symbols-rounded">volunteer_activism</span> Adopciones</a>
+        <a class="nav-item" href="09-consejos.html"><span class="material-symbols-rounded">lightbulb</span> Consejos de cuidado</a>
+      </div>
+    </nav>
+    <div class="border-t border-white/10 p-3">
+      <div class="user-chip">
+        <div class="avatar avatar-md avatar-rose">MF</div>
+        <div class="min-w-0 flex-1"><p class="truncate text-[13px] font-semibold text-white">María Fernández</p><p class="text-[10.5px] text-navy-300">Tutora</p></div>
+        <a href="01-login.html" title="Cerrar sesión" class="grid h-8 w-8 place-items-center rounded-lg text-navy-300 transition hover:bg-white/10 hover:text-white"><span class="material-symbols-rounded" style="font-size:18px">logout</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="lg:pl-[280px]">
+    <header class="topbar">
+      <div class="crumb hidden items-center gap-1.5 sm:flex">
+        <strong>SICA</strong><span class="material-symbols-rounded">chevron_right</span><span>Mensajes</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2">
+        <span class="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] text-slate-500 xl:inline-flex">
+          <span class="material-symbols-rounded" style="font-size:15px">calendar_today</span> Lunes, 23 de noviembre de 2026
+        </span>
+        <button class="btn btn-outline btn-icon relative" aria-label="Notificaciones"><span class="material-symbols-rounded">notifications</span><span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
+        <div class="flex items-center gap-2.5 border-l border-slate-200 pl-3">
+          <div class="hidden text-right sm:block"><p class="max-w-[160px] truncate text-[11.5px] font-semibold text-navy-900">María Fernández</p><p class="text-[9.5px] font-medium text-slate-400">Tutora</p></div>
+          <div class="avatar avatar-sm avatar-rose">MF</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between fade-up">
+        <div>
+          <p class="eyebrow">Mi espacio</p>
+          <h1 class="page-title">Mensajes</h1>
+          <p class="page-sub">Canal directo con tu veterinario · 2 mensajes sin leer</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Dr. Mendoza en línea
+          </span>
+          <button class="btn btn-danger btn-sm"><span class="material-symbols-rounded">emergency</span> Emergencia</button>
+        </div>
+      </div>
+
+      <section class="card mt-4 grid h-[calc(100vh-200px)] min-h-[640px] grid-cols-1 overflow-hidden md:grid-cols-[300px_1fr] xl:grid-cols-[300px_1fr_290px] fade-up delay-1">
+
+        <!-- Lista de conversaciones -->
+        <div class="flex min-h-0 flex-col border-r border-slate-100">
+          <div class="border-b border-slate-100 p-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[13px] font-bold text-navy-950">Conversaciones</h2>
+              <button class="btn btn-ghost btn-icon !h-7 !w-7"><span class="material-symbols-rounded" style="font-size:18px">edit_square</span></button>
+            </div>
+            <div class="input-icon mt-2">
+              <span class="material-symbols-rounded">search</span>
+              <input class="input !py-2 !text-[11.5px]" placeholder="Buscar conversación…" />
+            </div>
+            <div class="mt-2 flex gap-1">
+              <button class="chip active !px-2.5 !py-1 !text-[10px]">Todas</button>
+              <button class="chip !px-2.5 !py-1 !text-[10px]">Consulta</button>
+              <button class="chip !px-2.5 !py-1 !text-[10px] !text-rose-600 !border-rose-100 !bg-rose-50">Emergencia</button>
+            </div>
+          </div>
+
+          <div class="scroll-thin flex-1 overflow-y-auto">
+            <!-- conversación activa -->
+            <div role="button" tabindex="0" class="w-full border-b border-slate-50 bg-teal-50/50 px-3 py-3 text-left">
+              <div class="flex items-start gap-2.5">
+                <div class="relative">
+                  <div class="avatar avatar-md avatar-teal">CM</div>
+                  <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <p class="truncate text-[11.5px] font-bold text-navy-950">Dr. Carlos Mendoza</p>
+                    <span class="text-[9px] text-slate-400">08:40</span>
+                  </div>
+                  <p class="truncate text-[9.5px] font-semibold text-teal-700">Seguimiento de Luna</p>
+                  <p class="mt-0.5 truncate text-[10px] text-slate-500">Le adjunto en la ficha lo que comió hoy…</p>
+                </div>
+                <span class="mt-1 grid h-4 min-w-4 place-items-center rounded-full bg-teal-500 px-1 text-[8.5px] font-bold text-white">1</span>
+              </div>
+            </div>
+
+            <!-- emergencia -->
+            <div role="button" tabindex="0" class="w-full border-b border-slate-50 px-3 py-3 text-left transition hover:bg-rose-50/40">
+              <div class="flex items-start gap-2.5">
+                <div class="relative">
+                  <div class="avatar avatar-md avatar-teal">CM</div>
+                  <span class="absolute -bottom-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full border-2 border-white bg-rose-500 text-white"><span class="material-symbols-rounded" style="font-size:9px">priority_high</span></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <p class="truncate text-[11.5px] font-bold text-rose-700">Emergencia con Milo</p>
+                    <span class="text-[9px] text-slate-400">07:55</span>
+                  </div>
+                  <p class="truncate text-[9.5px] font-semibold text-rose-500">Canal de emergencias</p>
+                  <p class="mt-0.5 truncate text-[10px] text-slate-500">Llamada coordinada con el veterinario…</p>
+                </div>
+                <span class="mt-1 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[8.5px] font-bold text-white">2</span>
+              </div>
+            </div>
+
+            <!-- otra -->
+            <div role="button" tabindex="0" class="w-full border-b border-slate-50 px-3 py-3 text-left transition hover:bg-slate-50">
+              <div class="flex items-start gap-2.5">
+                <div class="avatar avatar-md avatar-purple">PR</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <p class="truncate text-[11.5px] font-semibold text-navy-950">Dra. Paola Ríos</p>
+                    <span class="text-[9px] text-slate-400">12 nov</span>
+                  </div>
+                  <p class="truncate text-[9.5px] text-slate-400">Consulta de Milo</p>
+                  <p class="mt-0.5 truncate text-[10px] text-slate-500">Recuerda la cita de hoy a las 12:00.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- otra -->
+            <div role="button" tabindex="0" class="w-full border-b border-slate-50 px-3 py-3 text-left transition hover:bg-slate-50">
+              <div class="flex items-start gap-2.5">
+                <div class="avatar avatar-md avatar-amber">S</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <p class="truncate text-[11.5px] font-semibold text-navy-950">Equipo SICA</p>
+                    <span class="text-[9px] text-slate-400">10 nov</span>
+                  </div>
+                  <p class="truncate text-[9.5px] text-slate-400">Recordatorios</p>
+                  <p class="mt-0.5 truncate text-[10px] text-slate-500">La vacuna de Luna vence en 65 días.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 p-3">
+            <div class="rounded-xl bg-navy-50 p-2.5">
+              <p class="text-[9.5px] font-bold uppercase tracking-wide text-navy-700">Canal de emergencias</p>
+              <p class="mt-0.5 text-[9.5px] leading-4 text-navy-600">Solo para urgencias reales. Se pide confirmación antes de enviar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat -->
+        <div class="flex min-h-0 flex-col">
+          <!-- header -->
+          <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
+            <div class="relative">
+              <div class="avatar avatar-md avatar-teal">CM</div>
+              <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[12.5px] font-bold text-navy-950">Dr. Carlos Mendoza</p>
+              <p class="text-[9.5px] text-emerald-600">En línea · Veterinario</p>
+            </div>
+            <button class="hidden items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[10.5px] font-semibold text-slate-600 transition hover:border-teal-200 hover:text-teal-700 sm:inline-flex">
+              <span class="text-[14px]">🐶</span> Luna
+            </button>
+            <button class="btn btn-outline btn-icon" title="Llamar"><span class="material-symbols-rounded">call</span></button>
+            <button class="btn btn-outline btn-icon" title="Más opciones"><span class="material-symbols-rounded">more_vert</span></button>
+          </div>
+
+          <!-- aviso emergencia -->
+          <div class="flex items-center gap-2 border-b border-rose-100 bg-rose-50/70 px-4 py-2">
+            <span class="material-symbols-rounded text-rose-600" style="font-size:16px">warning</span>
+            <p class="min-w-0 flex-1 truncate text-[10px] text-rose-800">Este es el canal de consulta. Para urgencias usa el <strong>canal de emergencias</strong>.</p>
+            <button class="rounded-md bg-rose-500 px-2 py-1 text-[9.5px] font-bold text-white hover:bg-rose-600">Cambiar</button>
+          </div>
+
+          <!-- mensajes -->
+          <div class="scroll-thin flex-1 space-y-3 overflow-y-auto bg-[#f8fafc] px-4 py-4">
+            <div class="chat-day">Hace 3 días</div>
+
+            <div class="flex items-end gap-2">
+              <div class="avatar avatar-sm avatar-teal">CM</div>
+              <div>
+                <div class="chat-bubble chat-in">Hola María, revisé los resultados de Luna y todo está dentro de los valores normales. 👌</div>
+                <p class="mt-1 text-[9px] text-slate-400">09:30</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <div class="chat-bubble chat-out">¡Qué alivio, doctor! 🙏 ¿Le sigo dando la misma comida?</div>
+              <p class="mt-1 text-[9px] text-slate-400">18:02 · Leído</p>
+            </div>
+
+            <div class="flex items-end gap-2">
+              <div class="avatar avatar-sm avatar-teal">CM</div>
+              <div>
+                <div class="chat-bubble chat-in">Sí, mantén la misma comida por dos semanas más y evita los premios con colorantes. En la próxima cita medimos su peso.</div>
+                <p class="mt-1 text-[9px] text-slate-400">18:12</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end">
+              <div class="chat-bubble chat-out">Le adjunto en la ficha lo que comió hoy: sigue con buen apetito y mucha energía. 🐶</div>
+              <p class="mt-1 text-[9px] text-slate-400">08:40 · Entregado</p>
+            </div>
+
+            <div class="chat-day">Hoy</div>
+
+            <!-- audio -->
+            <div class="flex flex-col items-end">
+              <div class="chat-bubble chat-out flex items-center gap-2.5 !py-2.5">
+                <button class="grid h-7 w-7 flex-none place-items-center rounded-full bg-white/20"><span class="material-symbols-rounded fill" style="font-size:16px">play_arrow</span></button>
+                <span class="flex items-end gap-0.5">
+                  <span class="w-0.5 rounded bg-white/70" style="height:6px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:13px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:9px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:18px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:12px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:20px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:8px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:14px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:6px"></span>
+                  <span class="w-0.5 rounded bg-white/70" style="height:11px"></span>
+                </span>
+                <span class="text-[9.5px] font-semibold">0:12</span>
+              </div>
+              <p class="mt-1 text-[9px] text-slate-400">08:42 · Nota de voz</p>
+            </div>
+
+            <!-- llamada -->
+            <div class="flex justify-center">
+              <div class="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2.5">
+                <span class="grid h-8 w-8 place-items-center rounded-full bg-emerald-500 text-white"><span class="material-symbols-rounded" style="font-size:17px">call</span></span>
+                <div>
+                  <p class="text-[10.5px] font-bold text-emerald-900">Llamada finalizada</p>
+                  <p class="text-[9px] text-emerald-700">Dr. Carlos Mendoza · 3:06 min</p>
+                </div>
+                <button class="ml-2 grid h-7 w-7 place-items-center rounded-full bg-white text-emerald-600"><span class="material-symbols-rounded" style="font-size:15px">call</span></button>
+              </div>
+            </div>
+
+            <div class="flex items-end gap-2">
+              <div class="avatar avatar-sm avatar-teal">CM</div>
+              <div>
+                <div class="chat-bubble chat-in">Perfecto, María. Nos vemos hoy a las 09:00 en la clínica para el control anual. 🐾</div>
+                <p class="mt-1 text-[9px] text-slate-400">08:45</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pl-10">
+              <span class="text-[9px] text-slate-400">Dr. Mendoza está escribiendo</span>
+              <span class="flex gap-0.5">
+                <span class="h-1 w-1 animate-pulse rounded-full bg-slate-400"></span>
+                <span class="h-1 w-1 animate-pulse rounded-full bg-slate-400" style="animation-delay:.15s"></span>
+                <span class="h-1 w-1 animate-pulse rounded-full bg-slate-400" style="animation-delay:.3s"></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- composer -->
+          <div class="border-t border-slate-100 bg-white p-3">
+            <div class="mb-2 flex flex-wrap gap-1.5">
+              <button class="chip !px-2 !py-1 !text-[9.5px]">Confirmar cita</button>
+              <button class="chip !px-2 !py-1 !text-[9.5px]">Enviar foto</button>
+              <button class="chip !border-rose-100 !bg-rose-50 !px-2 !py-1 !text-[9.5px] !text-rose-600">Es una emergencia</button>
+            </div>
+            <div class="flex items-end gap-2">
+              <button class="btn btn-ghost btn-icon" title="Emoji"><span class="material-symbols-rounded">mood</span></button>
+              <button class="btn btn-ghost btn-icon" title="Adjuntar"><span class="material-symbols-rounded">attach_file</span></button>
+              <div class="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+                <input class="w-full bg-transparent text-[12px] outline-none placeholder:text-slate-400" placeholder="Escribe un mensaje para el Dr. Mendoza…" />
+              </div>
+              <button class="btn btn-ghost btn-icon" title="Grabar audio"><span class="material-symbols-rounded">mic</span></button>
+              <button class="btn btn-primary btn-icon" title="Enviar"><span class="material-symbols-rounded">send</span></button>
+            </div>
+            <p class="mt-1.5 pl-1 text-[9px] text-slate-400">Máximo 90 s por audio · Los mensajes del canal de emergencias requieren confirmación.</p>
+          </div>
+        </div>
+
+        <!-- Panel de contexto -->
+        <div class="hidden min-h-0 flex-col border-l border-slate-100 xl:flex">
+          <div class="scroll-thin flex-1 overflow-y-auto p-4">
+            <div class="text-center">
+              <span class="pet-face soft-teal mx-auto h-20 w-20 !text-[38px]">🐶</span>
+              <p class="mt-2 text-[14px] font-bold text-navy-950">Luna</p>
+              <p class="text-[10px] text-slate-500">Labrador · 3 años · 24.5 kg</p>
+              <a href="07-historial.html" class="link mt-1 inline-block text-[10px]">Ver ficha completa</a>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-teal-100 bg-teal-50/60 p-3">
+              <p class="text-[9px] font-bold uppercase tracking-wide text-teal-700">Próxima cita</p>
+              <p class="mt-1 text-[11.5px] font-bold text-navy-950">Hoy · 09:00</p>
+              <p class="text-[9.5px] text-slate-500">Control anual · Dr. Mendoza</p>
+              <button class="btn btn-outline btn-sm mt-2 w-full">Ver cita</button>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-center justify-between">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Archivos compartidos</p>
+                <span class="text-[9px] text-slate-400">2</span>
+              </div>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center gap-2 rounded-lg border border-slate-100 p-2">
+                  <span class="icon-tile h-7 w-7 rounded-md bg-rose-50 text-rose-600"><span class="material-symbols-rounded" style="font-size:15px">picture_as_pdf</span></span>
+                  <div class="min-w-0"><p class="truncate text-[9.5px] font-semibold text-slate-700">Hemograma_Luna.pdf</p><p class="text-[8.5px] text-slate-400">240 KB</p></div>
+                </div>
+                <div class="flex items-center gap-2 rounded-lg border border-slate-100 p-2">
+                  <span class="icon-tile h-7 w-7 rounded-md bg-teal-50 text-teal-600"><span class="material-symbols-rounded" style="font-size:15px">image</span></span>
+                  <div class="min-w-0"><p class="truncate text-[9.5px] font-semibold text-slate-700">Comida_hoy.jpg</p><p class="text-[8.5px] text-slate-400">1.2 MB</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-rose-100 bg-rose-50/60 p-3">
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-rounded text-rose-600" style="font-size:16px">emergency</span>
+                <p class="text-[10px] font-bold text-rose-800">¿Es una urgencia?</p>
+              </div>
+              <p class="mt-1 text-[9.5px] leading-4 text-rose-700">Usa el canal de emergencias solo si Milo o Luna necesitan atención inmediata.</p>
+              <button class="btn btn-danger btn-sm mt-2 w-full">Abrir emergencias</button>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-slate-50 p-3">
+              <p class="text-[9px] font-bold uppercase tracking-wide text-slate-400">Contacto</p>
+              <p class="mt-1 text-[10px] text-slate-600">+51 976 221 118</p>
+              <p class="text-[10px] text-slate-600">vet@sica.com</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="mt-4 text-center text-[10px] text-slate-400">SICA · Stitch UI kit · Mensajería tutor ↔ veterinario · Noviembre 2026</p>
+    </main>
+  </div>
+</body>
+</html>
