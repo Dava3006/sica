@@ -215,6 +215,10 @@ Qué hace el despliegue:
 - La base gratuita de Render caduca a los 30 días. Para algo permanente, crea una base en Neon y pega su cadena de conexión en la variable `DATABASE_URL` del servicio en Render.
 - Para cargar los datos de demostración en producción, define `SEED_DEMO=true` **solo en el primer despliegue** con la base vacía.
 
+**Mantenerlo siempre activo**
+
+El plan free de Render suspende el servicio después de ~15 minutos sin peticiones. El repo incluye `.github/workflows/keep-alive.yml`, que hace un ping a `/api/health` cada 10 minutos desde GitHub Actions. Después de crear el servicio, configura en el repo la variable `RENDER_URL` con la URL real (por ejemplo `https://sica.onrender.com`); si no la defines se usa ese valor por defecto. Si tu plan es de pago, el ping no es necesario.
+
 **Seguridad mínima antes de publicar**
 
 - Usa una contraseña de administrador distinta de `admin123`.
@@ -245,7 +249,7 @@ El APK queda en `frontend/android/app/build/outputs/apk/debug/app-debug.apk` y s
 - Icono y splash se generan desde `frontend/assets/` con `npx capacitor-assets generate --android`.
 - La web muestra un botón **Descargar APK** en el inicio de sesión y en el menú lateral. El archivo se sirve desde `backend/public/SICA-android.apk` mediante la ruta `/SICA-android.apk`.
 - La app exige HTTPS (no permite tráfico sin cifrar) y declara el permiso de Internet.
-- Si cambias la URL del backend, edita `frontend/.env.mobile`, ejecuta `npm run mobile:sync` y vuelve a generar el APK.
+- Si cambias la URL del backend, edita `frontend/.env.mobile`, ejecuta `npm run mobile:sync` y vuelve a generar el APK. Con la URL definitiva de Render puedes hacerlo de una sola vez: `.\ACTUALIZAR-APK.ps1 -ApiUrl https://sica.onrender.com` (actualiza `.env.mobile`, recompila, genera el APK y lo copia a `backend/public`). Luego haz commit del APK y push para que la web lo sirva.
 - Para publicar en Google Play se necesita un APK/AAB firmado y una cuenta de desarrollador; el APK de depuración sirve para instalar y probar en un teléfono.
 
 ## Solución de problemas

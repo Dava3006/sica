@@ -1,0 +1,35 @@
+name: Mantener activo el despliegue de Render
+
+# El plan free de Render suspende el servicio tras ~15 min de inactividad.
+# Un ping cada 10 minutos a /api/health lo mantiene despierto.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Configura la variable del repo RENDER_URL con la URL que te dé Render.
+  # Si no la defines, se usa el nombre por defecto del blueprint (sica).
+  RENDER_URL: ${{ vars.RENDER_URL || 'https://sica.onrender.com' }}
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping a /api/health
+        run: |
+          for attempt in 1 2 3; do
+            echo "Intento $attempt: $RENDER_URL/api/health"
+            if curl -fsS --max-time 30 "$RENDER_URL/api/health"; then
+              echo ""
+              echo "SICA responde correctamente."
+              exit 0
+            fi
+            echo "Sin respuesta, reintentando..."
+            sleep 20
+          done
+          echo "ERROR: el health check no respondio."
+          exit 1
