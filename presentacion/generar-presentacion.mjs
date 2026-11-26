@@ -19,6 +19,8 @@ const PURPLE = '7C3AED';
 const SLATE = '475569';
 const SLATE_LIGHT = '64748B';
 const BORDER = 'E2E8F0';
+const CARD_LINE = '94A3B8';
+const SHADOW = { type: 'outer', color: '334155', blur: 8, offset: 2, angle: 90, opacity: 0.18 };
 const LIGHT = 'F8FAFC';
 const WHITE = 'FFFFFF';
 const RED = 'DC2626';
@@ -65,9 +67,9 @@ function header(slide, kicker, title, n) {
   footer(slide, n);
 }
 
-function card(slide, { x, y, w, h, fill = LIGHT, line = BORDER, title, titleColor = NAVY, body, bodyColor = SLATE, icon }) {
+function card(slide, { x, y, w, h, fill = WHITE, line = CARD_LINE, lineWidth = 1.5, title, titleColor = NAVY, body, bodyColor = SLATE, icon }) {
   slide.addShape(pptx.ShapeType.roundRect, {
-    x, y, w, h, fill: { color: fill }, line: { color: line, width: 1 }, rectRadius: 0.08,
+    x, y, w, h, fill: { color: fill }, line: { color: line, width: lineWidth }, rectRadius: 0.1, shadow: SHADOW,
   });
   let textY = y + 0.18;
   if (icon) {
@@ -114,7 +116,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   );
   slide.addTable(data, {
     x, y, w, colW, rowH,
-    border: { type: 'solid', color: BORDER, pt: 0.75 },
+    border: { type: 'solid', color: 'CBD5E1', pt: 0.9 },
     margin: 0.04,
     autoPage: false,
   });
@@ -178,7 +180,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   const s = pptx.addSlide();
   header(s, 'Visión general', '¿Qué es SICA y qué problema resuelve?', 2);
   card(s, {
-    x: 0.55, y: 1.5, w: 5.9, h: 2.55, fill: 'FEF2F2', line: 'FECACA', title: 'El problema', titleColor: '991B1B',
+    x: 0.55, y: 1.5, w: 5.9, h: 2.55, fill: 'FEF2F2', line: 'F87171', lineWidth: 1.5, title: 'El problema', titleColor: '991B1B',
     body: [
       'Historiales en papel o archivos dispersos.',
       'Citas que se cruzan y pacientes sin seguimiento.',
@@ -187,7 +189,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
     ],
   });
   card(s, {
-    x: 6.85, y: 1.5, w: 5.95, h: 2.55, fill: 'F0FDFA', line: '99F6E4', title: 'La solución SICA', titleColor: TEAL_DARK,
+    x: 6.85, y: 1.5, w: 5.95, h: 2.55, fill: 'F0FDFA', line: '2DD4BF', lineWidth: 1.5, title: 'La solución SICA', titleColor: TEAL_DARK,
     body: [
       'Una sola plataforma con permisos por rol.',
       'Agenda, historial clínico y vacunas centralizados.',
@@ -214,7 +216,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
     const x = 0.55 + col * 3.12;
     const y = 4.75 + row * 1.02;
     s.addShape(pptx.ShapeType.roundRect, {
-      x, y, w: 2.92, h: 0.86, fill: { color: LIGHT }, line: { color: BORDER }, rectRadius: 0.08,
+      x, y, w: 2.92, h: 0.86, fill: { color: LIGHT }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
     });
     s.addText(title, {
       x: x + 0.14, y: y + 0.11, w: 2.64, h: 0.26, fontSize: 11, bold: true, color: NAVY, fontFace: FONT,
@@ -236,7 +238,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
 /* ------------------------------------------------------------------ */
 {
   const s = pptx.addSlide();
-  header(s, 'Arquitectura', 'Cómo se conectan la web, la app, la API y la base de datos', 3);
+  header(s, 'Arquitectura', 'Cómo se conectan la web, la app, el servidor y la base de datos', 3);
 
   const box = (x, y, w, h, title, subtitle, fill, line, color = NAVY) => {
     s.addShape(pptx.ShapeType.roundRect, {
@@ -287,7 +289,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   });
 
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.55, y: 6.0, w: 12.25, h: 0.82, fill: { color: LIGHT }, line: { color: BORDER }, rectRadius: 0.08,
+    x: 0.55, y: 6.0, w: 12.25, h: 0.82, fill: { color: LIGHT }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
   });
   s.addText(
     'En producción, Express sirve el frontend compilado (frontend/dist) y la API en el mismo dominio: un solo link HTTPS.',
@@ -486,7 +488,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   header(s, 'Cambio implementado', 'Registro de cuentas con 3 roles (admin intacto)', 7);
 
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.55, y: 1.5, w: 5.35, h: 3.35, fill: { color: LIGHT }, line: { color: BORDER }, rectRadius: 0.08,
+    x: 0.55, y: 1.5, w: 5.35, h: 3.35, fill: { color: LIGHT }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
   });
   s.addText('Interfaz', {
     x: 0.75, y: 1.65, w: 4.9, h: 0.3, fontSize: 13, bold: true, color: NAVY, fontFace: FONT,
@@ -502,7 +504,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   roles.forEach(([name, desc, color], index) => {
     const x = 0.75 + index * 1.7;
     s.addShape(pptx.ShapeType.roundRect, {
-      x, y: 2.5, w: 1.55, h: 1.05, fill: { color: WHITE }, line: { color: BORDER }, rectRadius: 0.08,
+      x, y: 2.5, w: 1.55, h: 1.05, fill: { color: WHITE }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
     });
     s.addShape(pptx.ShapeType.rect, {
       x, y: 2.5, w: 1.55, h: 0.08, fill: { color }, line: { color },
@@ -619,7 +621,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
 
   flows.forEach((flow) => {
     s.addShape(pptx.ShapeType.roundRect, {
-      x: flow.x, y: flow.y, w: 5.95, h: 1.8, fill: { color: WHITE }, line: { color: BORDER }, rectRadius: 0.08,
+      x: flow.x, y: flow.y, w: 5.95, h: 1.8, fill: { color: WHITE }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
     });
     s.addShape(pptx.ShapeType.rect, {
       x: flow.x, y: flow.y, w: 0.09, h: 1.8, fill: { color: flow.color }, line: { color: flow.color },
@@ -637,7 +639,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   });
 
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.55, y: 5.6, w: 12.25, h: 1.1, fill: { color: LIGHT }, line: { color: BORDER }, rectRadius: 0.08,
+    x: 0.55, y: 5.6, w: 12.25, h: 1.1, fill: { color: LIGHT }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
   });
   s.addText('Inventario y dashboard', {
     x: 0.75, y: 5.72, w: 4, h: 0.28, fontSize: 11.5, bold: true, color: NAVY, fontFace: FONT,
@@ -674,7 +676,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   steps.forEach(([title, text], index) => {
     const y = 1.95 + index * 0.92;
     s.addShape(pptx.ShapeType.roundRect, {
-      x: 0.55, y, w: 5.9, h: 0.74, fill: { color: WHITE }, line: { color: BORDER }, rectRadius: 0.08,
+      x: 0.55, y, w: 5.9, h: 0.74, fill: { color: WHITE }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
     });
     s.addShape(pptx.ShapeType.ellipse, {
       x: 0.7, y: y + 0.18, w: 0.38, h: 0.38, fill: { color: TEAL }, line: { color: TEAL },
@@ -735,7 +737,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   header(s, 'Publicación', 'HTTPS ahora y despliegue permanente', 10);
 
   card(s, {
-    x: 0.55, y: 1.5, w: 5.95, h: 4.15, fill: 'F0FDFA', line: '99F6E4',
+    x: 0.55, y: 1.5, w: 5.95, h: 4.15, fill: 'F0FDFA', line: '2DD4BF', lineWidth: 1.5,
     title: 'Demo actual: túnel HTTPS', titleColor: TEAL_DARK, icon: '🔗',
     body: [
       'cloudflared crea un túnel desde tu PC a trycloudflare.com.',
@@ -753,7 +755,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   });
 
   card(s, {
-    x: 6.85, y: 1.5, w: 5.95, h: 4.15, fill: 'FFF7ED', line: 'FED7AA',
+    x: 6.85, y: 1.5, w: 5.95, h: 4.15, fill: 'FFF7ED', line: 'FB923C', lineWidth: 1.5,
     title: 'Permanente: Render + PostgreSQL', titleColor: '9A3412', icon: '☁️',
     body: [
       'render.yaml define la web, la base y las variables.',
@@ -765,7 +767,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   });
 
   s.addShape(pptx.ShapeType.roundRect, {
-    x: 0.55, y: 5.95, w: 12.25, h: 0.75, fill: { color: LIGHT }, line: { color: BORDER }, rectRadius: 0.08,
+    x: 0.55, y: 5.95, w: 12.25, h: 0.75, fill: { color: LIGHT }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
   });
   s.addText(
     'Para la exposición no hace falta GitHub: el link del túnel y el APK ya funcionan. GitHub solo se necesita para tener un link permanente en Render.',
@@ -825,7 +827,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   });
 
   card(s, {
-    x: 6.95, y: 3.65, w: 5.85, h: 1.55, fill: 'F0FDF4', line: 'BBF7D0',
+    x: 6.95, y: 3.65, w: 5.85, h: 1.55, fill: 'F0FDF4', line: '4ADE80', lineWidth: 1.5,
     title: 'Logros del proyecto', titleColor: GREEN,
     body: [
       'Full-stack con roles y alcance real en el backend.',
@@ -834,7 +836,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
     ],
   });
   card(s, {
-    x: 6.95, y: 5.35, w: 5.85, h: 1.35, fill: 'FEF2F2', line: 'FECACA',
+    x: 6.95, y: 5.35, w: 5.85, h: 1.35, fill: 'FEF2F2', line: 'F87171', lineWidth: 1.5,
     title: 'Limitaciones y siguientes pasos', titleColor: '991B1B',
     body: [
       'Verificación de correo y aprobación de personal.',
@@ -873,7 +875,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
     const x = 0.55 + col * 6.2;
     const y = 1.5 + row * 1.32;
     s.addShape(pptx.ShapeType.roundRect, {
-      x, y, w: 5.95, h: 1.18, fill: { color: WHITE }, line: { color: BORDER }, rectRadius: 0.08,
+      x, y, w: 5.95, h: 1.18, fill: { color: WHITE }, line: { color: CARD_LINE, width: 1.25 }, shadow: SHADOW, rectRadius: 0.08,
     });
     s.addText(question, {
       x: x + 0.16, y: y + 0.12, w: 5.63, h: 0.3, fontSize: 10.5, bold: true, color: TEAL_DARK, fontFace: FONT,
