@@ -230,6 +230,7 @@ npm run mobile:apk
 El APK queda en `frontend/android/app/build/outputs/apk/debug/app-debug.apk` y se instala en cualquier Android 7.0 o superior. Para abrirlo en Android Studio usa `npm run mobile:open`.
 
 - Icono y splash se generan desde `frontend/assets/` con `npx capacitor-assets generate --android`.
+- La web muestra un botón **Descargar APK** en el inicio de sesión y en el menú lateral. El archivo se sirve desde `frontend/public/SICA-android.apk`.
 - La app exige HTTPS (no permite tráfico sin cifrar) y declara el permiso de Internet.
 - Si cambias la URL del backend, edita `frontend/.env.mobile`, ejecuta `npm run mobile:sync` y vuelve a generar el APK.
 - Para publicar en Google Play se necesita un APK/AAB firmado y una cuenta de desarrollador; el APK de depuración sirve para instalar y probar en un teléfono.
