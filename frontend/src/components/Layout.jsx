@@ -263,7 +263,7 @@ export default function Layout() {
               className="mb-2 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-xs font-semibold text-navy-200 transition hover:bg-white/5 hover:text-white"
             >
               <Smartphone size={16} className="text-teal-300" />
-              Descargar app Android
+              Instalar app Android
             </a>
           )}
           <div className="flex items-center gap-3 rounded-xl bg-white/5 px-3 py-3">

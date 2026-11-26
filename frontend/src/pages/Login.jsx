@@ -405,9 +405,9 @@ export default function Login() {
                   <Smartphone size={18} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-navy-900">Lleva SICA en tu celular</p>
+                  <p className="text-sm font-bold text-navy-900">Instala SICA en tu celular</p>
                   <p className="mt-0.5 text-[11px] leading-5 text-slate-500">
-                    Descarga la app para Android y crea tu cuenta desde el teléfono.
+                    Descarga el APK de Android e instálalo para llevar la clínica contigo.
                   </p>
                   <a
                     href="/SICA-android.apk"
@@ -474,6 +474,31 @@ export default function Login() {
               </div>
             ))}
           </div>
+
+          {!isMobileApp && (
+            <div className="mt-6 rounded-2xl border border-teal-300/20 bg-teal-400/10 p-4 backdrop-blur-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-400 text-navy-950">
+                    <Smartphone size={19} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-white">Instalar app Android</p>
+                    <p className="mt-0.5 text-[11px] leading-4 text-navy-200">
+                      La misma SICA, en tu celular. Android 7.0 o superior.
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="/SICA-android.apk"
+                  download="SICA-android.apk"
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-4 py-2.5 text-xs font-bold text-navy-950 shadow-lg transition hover:bg-teal-300"
+                >
+                  <Download size={15} /> Descargar APK
+                </a>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="relative z-10 flex items-center justify-between px-12 pb-12 pt-8 xl:px-16">
