@@ -3,7 +3,7 @@
 
 > **Duración sugerida:** 15 a 20 minutos de exposición + 5 minutos de demo + preguntas.
 > **Archivo de diapositivas:** `presentacion/SICA-Presentacion.pptx` (12 diapositivas, con notas del expositor incluidas).
-> **Demo en vivo:** https://regulations-fare-eagles-thinking.trycloudflare.com
+> **Demo en vivo:** https://alternatives-implies-give-dated.trycloudflare.com
 
 ---
 
@@ -349,6 +349,7 @@ Node.js + Express con routers por recurso, validación con Zod, autenticación J
 SICA/
 ├── backend/          API Express + Prisma
 │   ├── prisma/       schema.prisma, migraciones, seeds, dev.db
+│   ├── public/       SICA-android.apk (se sirve en /SICA-android.apk)
 │   └── src/
 │       ├── routes/   un router por recurso
 │       ├── middleware/ auth.js (JWT + roles), errores
@@ -356,8 +357,7 @@ SICA/
 ├── frontend/         React + Vite
 │   ├── src/pages/    Login, Dashboard, Mascotas, Citas, etc.
 │   ├── src/components/ Layout, tablas, modales
-│   ├── android/      proyecto Capacitor
-│   └── public/       SICA-android.apk
+│   └── android/      proyecto Capacitor
 ├── presentacion/     PPTX + este guion
 └── render.yaml       Blueprint de despliegue
 ```

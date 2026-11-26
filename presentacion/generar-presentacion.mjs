@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 import pptxgen from 'pptxgenjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(__dirname, 'SICA-Presentacion.pptx');
+const OUT = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.join(__dirname, 'SICA-Presentacion.pptx');
 const ICON = path.resolve(__dirname, '../frontend/assets/icon.png');
 
 const NAVY = '0B1B33';
@@ -746,7 +748,7 @@ function table(slide, { x, y, w, colW, rows, headerFill = NAVY, fontSize = 10, r
   s.addText('Link de la demo', {
     x: 0.8, y: 4.95, w: 5.4, h: 0.25, fontSize: 9.5, bold: true, color: TEAL_DARK, fontFace: FONT,
   });
-  s.addText('regulations-fare-eagles-thinking.trycloudflare.com', {
+  s.addText('alternatives-implies-give-dated.trycloudflare.com', {
     x: 0.8, y: 5.2, w: 5.45, h: 0.4, fontSize: 10.5, bold: true, color: NAVY, fontFace: 'Consolas',
   });
 

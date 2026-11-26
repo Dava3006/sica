@@ -45,6 +45,16 @@ app.use('/api/inventory', inventoryRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/messages', messagesRoutes);
 
+// APK Android descargable. Vive fuera de frontend/public para que no se
+// incruste dentro del propio APK al compilar la app.
+const apkPath = path.resolve(__dirname, '../public/SICA-android.apk');
+app.get('/SICA-android.apk', (req, res) => {
+  if (!fs.existsSync(apkPath)) {
+    return res.status(404).json({ error: 'APK no disponible' });
+  }
+  return res.download(apkPath, 'SICA-android.apk');
+});
+
 // En producción sirve el build del frontend desde el mismo servidor
 const distDir = path.resolve(__dirname, '../../frontend/dist');
 if (fs.existsSync(distDir)) {
