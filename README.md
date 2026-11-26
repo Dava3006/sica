@@ -6,7 +6,7 @@ Aplicación full-stack para la gestión integral de una clínica veterinaria y s
 
 ## Demo en vivo
 
-**Link actual:** https://alternatives-implies-give-dated.trycloudflare.com
+**Link actual:** https://village-acm-burner-optical.trycloudflare.com
 
 La demo corre con un túnel de Cloudflare sobre `demo-tunnel.db`. Para levantarla en Windows:
 
@@ -160,7 +160,7 @@ Todas las rutas (salvo `POST /api/auth/login` y `GET /api/health`) requieren `Au
 
 | Recurso | Base | Operaciones |
 | --- | --- | --- |
-| Autenticación | `/api/auth` | `POST /login`, `POST /register`, `GET /me` |
+| Autenticación | `/api/auth` | `POST /login`, `POST /register`, `GET /me`, `PUT /me`, `PATCH /me`, `DELETE /me` (perfil propio) |
 | Usuarios | `/api/users` | CRUD (ADMIN), `GET /staff` (cualquier usuario autenticado) |
 | Tutores | `/api/owners` | CRUD (personal), `GET/PATCH /me` (tutor), búsqueda y detalle con mascotas |
 | Mascotas | `/api/pets` | CRUD y filtros; el tutor solo ve y edita las suyas y puede crear |
