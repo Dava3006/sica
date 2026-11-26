@@ -23,20 +23,6 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { Button, Field, FormError, Input, cx } from '../components/ui.jsx';
 import { parseApiError } from '../lib/api';
 
-const demoAccounts = [
-  { role: 'Administrador', email: 'admin@sica.com', password: 'admin123', tone: 'navy' },
-  { role: 'Veterinario', email: 'vet@sica.com', password: 'vet123', tone: 'teal' },
-  { role: 'Recepción', email: 'recepcion@sica.com', password: 'recepcion123', tone: 'amber' },
-  { role: 'Tutor', email: 'tutor@sica.com', password: 'tutor123', tone: 'purple' },
-];
-
-const toneClasses = {
-  navy: 'border-navy-100 bg-navy-50/60 hover:border-navy-300',
-  teal: 'border-teal-100 bg-teal-50/60 hover:border-teal-300',
-  amber: 'border-amber-100 bg-amber-50/60 hover:border-amber-300',
-  purple: 'border-purple-100 bg-purple-50/60 hover:border-purple-300',
-};
-
 // Solo estos tres roles se pueden crear desde el inicio de sesión.
 // El rol ADMIN sigue existiendo, pero únicamente lo asigna un administrador.
 const roleOptions = [
@@ -147,12 +133,6 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillAccount = (account) => {
-    setEmail(account.email);
-    setPassword(account.password);
-    setError('');
   };
 
   return (
@@ -415,38 +395,6 @@ export default function Login() {
                   {!loading && <ArrowRight size={17} />}
                 </Button>
               </form>
-
-              <div className="mt-8">
-                <div className="flex items-center gap-3">
-                  <span className="h-px flex-1 bg-slate-200" />
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                    Acceso rápido de demostración
-                  </span>
-                  <span className="h-px flex-1 bg-slate-200" />
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  {demoAccounts.map((account) => (
-                    <button
-                      key={account.email}
-                      type="button"
-                      onClick={() => fillAccount(account)}
-                      className={cx(
-                        'rounded-xl border px-3 py-2.5 text-left transition',
-                        toneClasses[account.tone],
-                      )}
-                    >
-                      <span className="block text-xs font-bold text-navy-900">{account.role}</span>
-                      <span className="mt-0.5 block truncate text-[11px] text-slate-500">
-                        {account.email}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-                <p className="mt-3 text-[11px] text-slate-400">
-                  Haz clic en un perfil para completar el formulario y luego presiona «Iniciar sesión».
-                </p>
-              </div>
             </>
           )}
 

@@ -67,7 +67,7 @@ Luego abre **http://localhost:5173** (Vite abre el navegador automáticamente).
 | Recepción | `recepcion@sica.com` | `recepcion123` |
 | Tutor | `tutor@sica.com` | `tutor123` |
 
-La pantalla de login incluye botones de acceso rápido que rellenan el formulario.
+Las credenciales de demostración se ingresan manualmente en el formulario de inicio de sesión.
 
 ## Registro de cuentas
 
