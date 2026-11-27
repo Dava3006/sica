@@ -258,3 +258,4 @@ El APK queda en `frontend/android/app/build/outputs/apk/debug/app-debug.apk` y s
 - **La base quedó inconsistente**: ejecuta `npm run db:setup` para recrear el esquema y los datos demo.
 - **No aparece `backend/.env`**: cópialo desde `backend/.env.example` o vuelve a ejecutar `npm run db:setup`.
 - **Cambios en `schema.prisma`**: ejecuta `npm --prefix backend run db:push` y reinicia el backend.
+
