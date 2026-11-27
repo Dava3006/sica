@@ -3,20 +3,20 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id              String          @id @default(cuid())
-  name            String
-  email           String          @unique
-  passwordHash    String
-  role            String          @default("TUTOR") // ADMIN | VETERINARIO | RECEPCION | TUTOR
-  phone           String?
-  active          Boolean         @default(true)
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  id               String            @id @default(cuid())
+  name             String
+  email            String            @unique
+  passwordHash     String
+  role             String            @default("TUTOR") // ADMIN | VETERINARIO | RECEPCION | TUTOR
+  phone            String?
+  active           Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
   appointments     Appointment[]     @relation("VeterinarianAppointments")
   clinicalRecords  ClinicalRecord[]  @relation("VeterinarianRecords")
   vaccinations     Vaccination[]     @relation("VeterinarianVaccinations")
@@ -44,27 +44,27 @@ model Owner {
 }
 
 model Pet {
-  id              String          @id @default(cuid())
+  id              String           @id @default(cuid())
   name            String
   species         String // Perro | Gato | Ave | Pez | Otro
   breed           String?
-  sex             String          @default("MACHO") // MACHO | HEMBRA
+  sex             String           @default("MACHO") // MACHO | HEMBRA
   birthDate       DateTime?
   weightKg        Float?
   color           String?
   microchip       String?
   photoUrl        String?
-  status          String          @default("ACTIVO") // ACTIVO | EN_ADOPCION | ADOPTADO | FALLECIDO
+  status          String           @default("ACTIVO") // ACTIVO | EN_ADOPCION | ADOPTADO | FALLECIDO
   notes           String?
   ownerId         String?
-  owner           Owner?          @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  owner           Owner?           @relation(fields: [ownerId], references: [id], onDelete: SetNull)
   appointments    Appointment[]
   clinicalRecords ClinicalRecord[]
   vaccinations    Vaccination[]
   adoption        Adoption?
   conversations   Conversation[]
-  createdAt       DateTime        @default(now())
-  updatedAt       DateTime        @updatedAt
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 }
 
 model Appointment {
@@ -100,17 +100,17 @@ model ClinicalRecord {
 }
 
 model Vaccination {
-  id             String   @id @default(cuid())
+  id             String    @id @default(cuid())
   petId          String
-  pet            Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  pet            Pet       @relation(fields: [petId], references: [id], onDelete: Cascade)
   veterinarianId String?
-  veterinarian   User?    @relation("VeterinarianVaccinations", fields: [veterinarianId], references: [id], onDelete: SetNull)
+  veterinarian   User?     @relation("VeterinarianVaccinations", fields: [veterinarianId], references: [id], onDelete: SetNull)
   vaccine        String
-  appliedAt      DateTime @default(now())
+  appliedAt      DateTime  @default(now())
   nextDoseAt     DateTime?
   lot            String?
   notes          String?
-  createdAt      DateTime @default(now())
+  createdAt      DateTime  @default(now())
 }
 
 model Adoption {
@@ -130,7 +130,7 @@ model Conversation {
   tutorId       String
   tutor         User      @relation("TutorConversations", fields: [tutorId], references: [id], onDelete: Cascade)
   vetId         String
-  vet           User      @relation("VetConversations", fields: [vetId], references: [id], onDelete: Cascade)
+  vet           User      @relation("VetConversations", fields: [vetId], references: [id], onDelete: SetNull)
   petId         String?
   pet           Pet?      @relation(fields: [petId], references: [id], onDelete: SetNull)
   emergency     Boolean   @default(false)
@@ -148,7 +148,7 @@ model Message {
   conversationId String
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   senderId       String
-  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: SetNull)
   kind           String       @default("TEXTO") // TEXTO | AUDIO | LLAMADA | SISTEMA
   body           String?
   audioUrl       String?
