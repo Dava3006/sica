@@ -12,7 +12,7 @@
     "dev": "concurrently -n backend,frontend -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
     "db:setup": "npm --prefix backend run db:setup",
     "db:deploy": "npx --prefix backend prisma generate --schema=backend/prisma/schema.prisma && npx --prefix backend prisma db push --schema=backend/prisma/schema.prisma --accept-data-loss",
-    "db:bootstrap": "npm --prefix backend run db:seed",
+    "db:bootstrap": "npm --prefix backend run db:bootstrap",
     "db:view": "node backend/scripts/ver-db.mjs",
     "db:view:dev": "node backend/scripts/ver-db.mjs dev.db",
     "db:studio": "npm --prefix backend exec prisma studio",

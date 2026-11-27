@@ -11,9 +11,8 @@ permissions:
   contents: read
 
 env:
-  # Configura la variable del repo RENDER_URL con la URL que te dé Render.
-  # Si no la defines, se usa el nombre por defecto del blueprint (sica).
-  RENDER_URL: ${{ vars.RENDER_URL || 'https://sica.onrender.com' }}
+  # Configura la variable del repo RENDER_URL si Render te da otra URL.
+  RENDER_URL: ${{ vars.RENDER_URL || 'https://sica-s84e.onrender.com' }}
 
 jobs:
   health:

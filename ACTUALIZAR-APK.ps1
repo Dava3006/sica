@@ -14,7 +14,16 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$apiUrl = $ApiUrl.TrimEnd('/')
+
+# Acepta la URL aunque se haya copiado como enlace de Markdown: [url](url).
+$apiUrl = $ApiUrl.Trim()
+if ($apiUrl -match '^\[(https?://[^\]]+)\]\([^)]*\)$') {
+  $apiUrl = $Matches[1]
+}
+$apiUrl = $apiUrl.TrimEnd('/')
+if ($apiUrl -notmatch '^https?://[^\s\[\]()]+$') {
+  throw "URL invalida: '$ApiUrl'. Pasa solo la URL, por ejemplo: -ApiUrl https://sica-s84e.onrender.com"
+}
 if ($apiUrl -notmatch '/api$') {
   $apiUrl += '/api'
 }

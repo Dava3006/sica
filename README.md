@@ -6,16 +6,20 @@ Aplicación full-stack para la gestión integral de una clínica veterinaria y s
 
 ## Demo en vivo
 
-**Link actual:** https://village-acm-burner-optical.trycloudflare.com
+**Link definitivo (Render):** https://sica-s84e.onrender.com
 
-La demo corre con un túnel de Cloudflare sobre `demo-tunnel.db`. Para levantarla en Windows:
+Ese es el link que hay que compartir: funciona en cualquier dispositivo y no depende de que tu computadora esté encendida. La primera carga puede tardar un momento porque el plan free de Render suspende el servicio tras ~15 minutos de inactividad (ver [Mantenerlo siempre activo](#mantenerlo-siempre-activo)).
+
+### Demo local (opcional)
+
+Solo para pruebas en tu PC: levanta un túnel temporal de Cloudflare sobre `demo-tunnel.db`:
 
 ```powershell
 .\INICIAR-DEMO.ps1   # abre el backend y el túnel, y muestra la URL
 .\DETENER-DEMO.ps1   # los detiene al terminar
 ```
 
-> El túnel es temporal: si el equipo se apaga, se suspende o se cierran las ventanas, el link deja de responder y **puede cambiar de URL**. Si cambia, hay que recompilar el APK con la nueva URL (ver [App Android](#app-android)).
+> Esta URL **no es para compartir**: el túnel es temporal, cambia en cada inicio y deja de responder si el equipo se apaga, se suspende o se cierran las ventanas. Para el link público usa siempre el de Render.
 
 ## Contenido
 
@@ -200,7 +204,7 @@ El repositorio incluye `render.yaml`, un Blueprint que crea la web y su base Pos
 2. En [render.com](https://render.com) elige **New → Blueprint** y conecta el repositorio.
 3. Render detectará `render.yaml`. Cuando lo pida, define `ADMIN_PASSWORD` (la contraseña del administrador inicial).
 4. Pulsa **Apply** y espera el primer build (instala dependencias, prepara PostgreSQL, crea el administrador y compila el frontend).
-5. Tu web quedará en una URL HTTPS como `https://sica.onrender.com` (el nombre puede variar si ya está ocupado).
+5. Tu web quedará en una URL HTTPS como `https://sica-s84e.onrender.com` (el nombre puede variar si ya está ocupado). Usa siempre esa URL, no la del túnel local.
 
 Qué hace el despliegue:
 
@@ -217,7 +221,7 @@ Qué hace el despliegue:
 
 **Mantenerlo siempre activo**
 
-El plan free de Render suspende el servicio después de ~15 minutos sin peticiones. El repo incluye `.github/workflows/keep-alive.yml`, que hace un ping a `/api/health` cada 10 minutos desde GitHub Actions. Después de crear el servicio, configura en el repo la variable `RENDER_URL` con la URL real (por ejemplo `https://sica.onrender.com`); si no la defines se usa ese valor por defecto. Si tu plan es de pago, el ping no es necesario.
+El plan free de Render suspende el servicio después de ~15 minutos sin peticiones. El repo incluye `.github/workflows/keep-alive.yml`, que hace un ping a `/api/health` cada 10 minutos desde GitHub Actions. Después de crear el servicio, configura en el repo la variable `RENDER_URL` con la URL real (por ejemplo `https://sica-s84e.onrender.com`); si no la defines se usa ese valor por defecto. Si tu plan es de pago, el ping no es necesario.
 
 **Seguridad mínima antes de publicar**
 
@@ -249,7 +253,7 @@ El APK queda en `frontend/android/app/build/outputs/apk/debug/app-debug.apk` y s
 - Icono y splash se generan desde `frontend/assets/` con `npx capacitor-assets generate --android`.
 - La web muestra un botón **Descargar APK** en el inicio de sesión y en el menú lateral. El archivo se sirve desde `backend/public/SICA-android.apk` mediante la ruta `/SICA-android.apk`.
 - La app exige HTTPS (no permite tráfico sin cifrar) y declara el permiso de Internet.
-- Si cambias la URL del backend, edita `frontend/.env.mobile`, ejecuta `npm run mobile:sync` y vuelve a generar el APK. Con la URL definitiva de Render puedes hacerlo de una sola vez: `.\ACTUALIZAR-APK.ps1 -ApiUrl https://sica.onrender.com` (actualiza `.env.mobile`, recompila, genera el APK y lo copia a `backend/public`). Luego haz commit del APK y push para que la web lo sirva.
+- Si cambias la URL del backend, edita `frontend/.env.mobile`, ejecuta `npm run mobile:sync` y vuelve a generar el APK. Con la URL definitiva de Render puedes hacerlo de una sola vez: `.\ACTUALIZAR-APK.ps1 -ApiUrl https://sica-s84e.onrender.com` (actualiza `.env.mobile`, recompila, genera el APK y lo copia a `backend/public`). Luego haz commit del APK y push para que la web lo sirva.
 - Para publicar en Google Play se necesita un APK/AAB firmado y una cuenta de desarrollador; el APK de depuración sirve para instalar y probar en un teléfono.
 
 ## Solución de problemas
